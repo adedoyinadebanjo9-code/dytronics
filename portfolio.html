@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adedoyin Adebanjo - Fabrication and Electronics Portfolio and CV</title>
-<meta name="description" content="Fabrication technician: CO₂ laser cutting, FDM and resin 3D printing, electronics repair. Lagos, Nigeria.">
+<title>Adedoyin Adebanjo - Digital Fabrication and Electronics Technician</title>
+<meta name="description" content="Digital fabrication and electronics technician in Lagos: CO₂ laser cutting, FDM and resin 3D printing, component-level TV and audio repair.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Adedoyin Adebanjo - Digital Fabrication and Electronics Technician">
 <meta property="og:description" content="CO₂ laser cutting, FDM and resin 3D printing, electronics repair. Lagos, Nigeria.">
@@ -59,14 +59,25 @@ ul{padding-left:18px}li{margin:3px 0}
 .card p{margin:0;font-size:14px;color:var(--muted)}
 .card .row{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .card .ico{width:36px;height:36px}.card .ico svg{width:17px;height:17px}
-#projects .cards{align-items:start}
 .card .thumb{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
 .soon{font-family:var(--mono);font-size:12px;color:var(--muted)}
 footer{max-width:760px;margin:0 auto;padding:24px 20px 40px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-.dl{margin:16px 0 0}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 28px}
+.track-link{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none;transition:border-color .15s}
+.track-link:hover{border-color:var(--accent)}
+.track-link h2{margin:0;font-size:17px;font-family:var(--sans);text-transform:none;letter-spacing:0;color:var(--text);font-weight:700}
+.track-link p{margin:0;font-size:14px;color:var(--muted)}
+.track-link .stat{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.subhead{margin:22px 0 12px;font-size:16px}
+.track>h2+.subhead{margin-top:0}
+.track .cards{align-items:start}
+.more{font-size:14px;color:var(--muted);margin:14px 0 0}
+.more a{color:var(--accent)}
+
+.dl{margin:16px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn.primary{background:var(--accent);color:var(--bg);font-weight:600}
 .btn.primary:hover{filter:brightness(1.1)}
 .contact-list a{display:inline-flex;align-items:center;gap:10px}
@@ -86,7 +97,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   :root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--line:#bbb;--accent:#000}
   .photo,.dl,.certs a,.thumb{display:none}
   @page{size:A4;margin:14mm}
-  .cta,.ico,#gallery,#electronics,#sites .row,#projects .row{display:none}
+  .cta,.ico,.gallery,.tracks,.subhead,.row,.more{display:none}
   body{font-size:10pt;line-height:1.35}
   main{max-width:none;padding:0}
   h1{font-size:24pt}
@@ -111,10 +122,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <header class="head">
     <img class="photo" src="images/profile-photo.jpg" width="150" height="210" alt="Portrait of Adedoyin Adebanjo">
     <h1>Adedoyin Adebanjo</h1>
-    <p class="sub">Digital Fabrication & Electronics Technician | CO₂ Laser Operations, 3D Printing, PCB Troubleshooting & Production Process Improvement</p>
+    <p class="sub">Digital Fabrication &amp; Electronics Technician</p>
     <p class="avail">Lagos, Nigeria · Open to engineering and technical roles</p>
-    <p class="dl"><a class="btn primary" href="Adedoyin-Adebanjo-CV.pdf" download="Adedoyin-Adebanjo-CV.pdf"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>Download CV (PDF)</a></p>
+    <p class="dl"><a class="btn primary" href="Adedoyin-Adebanjo-CV-Fabrication.pdf" download="Adedoyin-Adebanjo-CV-Fabrication.pdf"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>CV: Fabrication</a> <a class="btn primary" href="Adedoyin-Adebanjo-CV-Electronics.pdf" download="Adedoyin-Adebanjo-CV-Electronics.pdf"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>CV: Electronics</a></p>
   </header>
+
+  <nav class="tracks" aria-label="Choose a track">
+    <a class="track-link" href="#fabrication">
+      <h2>Digital Fabrication</h2>
+      <p>CO₂ laser cutting, 3D printing and production workflow.</p>
+      <p class="stat">Up to 30 jobs a week · 40% less material wastage</p>
+    </a>
+    <a class="track-link" href="#electronics-repair">
+      <h2>Electronics &amp; Repair</h2>
+      <p>Component-level diagnostics on TVs, amplifiers and PCBs.</p>
+      <p class="stat">Up to 10 repairs a day · 90% success rate</p>
+    </a>
+  </nav>
+
+  <section id="summary">
+    <h2>Professional Summary</h2>
+    <p>Digital fabrication and electronics technician. I run 150W and 200W CO₂ lasers and FDM/MSLA 3D printers at up to 30 jobs a week, and cut material wastage by 40% with a nesting method I built. Before that I spent four years repairing TVs and audio amplifiers at component level. I also build the web tools that support the work, from a fabrication quoting app to an online electronics store.</p>
+    <p>ND in Electrical &amp; Electronics Engineering; B.Eng. in Electronics and Computer Engineering in progress at LASU.</p>
+  </section>
 
   <section id="contact">
     <h2>Contact</h2>
@@ -128,13 +158,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <div class="cta"><a class="btn" href="tel:+2347054378193"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call</a><a class="btn" href="mailto:adedoyinadebanjo9@gmail.com"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a><a class="btn" href="https://wa.me/2347054378193" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="fill" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.1 1z"/></svg>WhatsApp</a></div>
   </section>
 
-  <section id="summary">
-    <h2>Professional Summary</h2>
-    <p>Hands-on technical professional with experience operating large-format CO₂ laser machines and FDM/MSLA 3D printers in a production environment, handling up to 30 jobs weekly from file preparation through machine setup, production and quality checks. Experienced in electronics troubleshooting, PCB diagnostics, equipment maintenance, product assembly and production workflow improvement.
-
-Developed practical production references and nesting methods that reduced material wastage, alongside digital tools for fabrication quoting, commerce and workflow automation. Holds an ND in Electrical & Electronics Engineering and is currently pursuing a B.Eng. in Electronics and Computer Engineering at LASU.</p>
-  </section>
-
   <section id="work">
     <h2>Work Experience</h2>
     <div class="item">
@@ -144,15 +167,15 @@ Developed practical production references and nesting methods that reduced mater
         <li>Operate 150W and 200W CO₂ laser cutters and FDM/MSLA 3D printers, processing up to 30 production jobs weekly.</li>
         <li>Prepare production files, configure machine parameters, establish focus, verify job positioning and execute cutting, engraving and printing operations.</li>
         <li>Fabricate acrylic, plywood, carton and PETG products, alongside 3D-printed components using PLA, PETG, ABS and resin materials.</li>
-        <li>Developed a CO₂ laser parameter reference for speed, power and pass settings, and a nesting approach associated with a 40% reduction in material wastage.</li>
-        <li>Assemble finished products involving 3D-printed components and electronic integrations, including headlights and wireless charging modules</li>
+        <li>Developed a CO₂ laser parameter reference for speed, power and pass settings, and a nesting approach that cut material wastage by 40%.</li>
+        <li>Assemble finished products involving 3D-printed components and electronic integrations, including headlights and wireless charging modules.</li>
         <li>Track production jobs through the internal ERP, coordinate shift handovers and perform preventive maintenance and troubleshooting.</li>
       </ul>
     </div>
     <div class="item">
       <h3>Gas Plant Operations Manager</h3>
       <p class="meta">Integrity Oil &amp; Gas, Lagos · Jul 2023 - Mar 2024</p>
-      <ul><li>Managed procurement, inventory, sales, delivery logistics, agent settlement and operational reporting.</li></ul>
+      <ul><li>Ran day-to-day plant operations, covering procurement, inventory control and delivery logistics.</li><li>Handled sales and agent settlement, and kept the operational reports that tracked stock, deliveries and sales.</li></ul>
     </div>
     <div class="item">
       <h3>Electronics Repair Technician</h3>
@@ -166,35 +189,15 @@ Developed practical production references and nesting methods that reduced mater
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Selected Projects</h2>
+  <section id="fabrication" class="track">
+    <h2>Digital Fabrication</h2>
+    <h3 class="subhead">Projects</h3>
     <div class="cards">
       <div class="card"><img class="thumb" src="images/stack-of-finished-tanker-shaped-3d.webp" alt="Stack of finished tanker-shaped 3D-printed units, painted white, black and blue" loading="lazy" decoding="async"><img class="thumb" src="images/finished-tanker-shaped-product-with-a.jpg" alt="Finished tanker-shaped product with a white 3D-printed tank section and a wireless charging pad on a yellow mount" loading="lazy" decoding="async"><h3>Tanker-Shaped Product with Wireless Charging</h3><p>Delivered 100 pieces at short notice: 3D printed a petrol-tanker-shaped product and assembled working headlights and a wireless charging pad on top.</p><div class="chips"><span class="chip">3D printing</span><span class="chip">Electronics</span></div><div class="row"><a class="ico" href="mailto:adedoyinadebanjo9@gmail.com?subject=About%20your%20project%3A%20Tanker-Shaped%20Product%20with%20Wireless%20Charging" aria-label="Ask about Tanker-Shaped Product with Wireless Charging" title="Ask about Tanker-Shaped Product with Wireless Charging"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
       <div class="card"><img class="thumb" src="images/acrylic-test-card-with-a-grid.webp" alt="Acrylic test card with a grid of squares cut at varying power and speed" loading="lazy" decoding="async"><h3>CO₂ Laser Parameter Reference and Nesting Formula</h3><p>Built the factory&#x27;s first speed, power and pass reference, replacing trial runs on every job, and a nesting formula that cut material wastage by 40%.</p><div class="chips"><span class="chip">Laser</span><span class="chip">Process</span></div><div class="row"><a class="ico" href="mailto:adedoyinadebanjo9@gmail.com?subject=About%20your%20project%3A%20CO%E2%82%82%20Laser%20Parameter%20Reference%20and%20Nesting%20Formula" aria-label="Ask about CO₂ Laser Parameter Reference and Nesting Formula" title="Ask about CO₂ Laser Parameter Reference and Nesting Formula"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
-      <div class="card"><h3>Audio Power Amplifier Repair</h3><p>Restored a failed amplifier by building a discrete replacement board with a 2SC5200 transistor.</p><div class="chips"><span class="chip">Analog</span><span class="chip">PCB</span></div><div class="row"><a class="ico" href="mailto:adedoyinadebanjo9@gmail.com?subject=About%20your%20project%3A%20Audio%20Power%20Amplifier%20Repair" aria-label="Ask about Audio Power Amplifier Repair" title="Ask about Audio Power Amplifier Repair"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
       <div class="card"><img class="thumb" src="images/black-carton-flat-patterns-with-cut.webp" alt="Black carton flat patterns with cut and fold lines" loading="lazy" decoding="async"><img class="thumb" src="images/stacks-of-die-cut-navy-carton.jpg" alt="Stacks of die-cut navy carton blanks with perforated fold lines, tape-labelled 53 and 62" loading="lazy" decoding="async"><h3>Corrugated Carton Prototypes</h3><p>Generated flat-pattern DXFs from custom inputs (width, height, tab size, tolerance) and laser-cut cartons used for products.</p><div class="chips"><span class="chip">DXF</span><span class="chip">Laser</span></div><div class="row"><a class="ico" href="mailto:adedoyinadebanjo9@gmail.com?subject=About%20your%20project%3A%20Corrugated%20Carton%20Prototypes" aria-label="Ask about Corrugated Carton Prototypes" title="Ask about Corrugated Carton Prototypes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
     </div>
-  </section>
-
-  <section id="sites">
-    <h2>Websites Built</h2>
-    <div class="cards">
-      <div class="card"><h3>DYTRONICS</h3><p>Electronics components storefront with a device repair service.</p><div class="chips"><span class="chip">Supabase</span><span class="chip">Paystack</span></div><div class="row"><a class="ico" href="https://www.dytronics.name.ng" target="_blank" rel="noopener" aria-label="Open DYTRONICS" title="Open DYTRONICS"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div></div>
-      <div class="card"><h3>FabQuote Lagos</h3><p>Web app for quoting fabrication jobs.</p><div class="chips"><span class="chip">HTML</span><span class="chip">Supabase</span></div><div class="row"><a class="ico" href="https://adedoyinadebanjo9-code.github.io/Fabquote/" target="_blank" rel="noopener" aria-label="Open FabQuote Lagos" title="Open FabQuote Lagos"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div></div>
-      <div class="card"><h3>Wunmi Alagbo</h3><p>Single-file site hosted on GitHub Pages.</p><div class="chips"><span class="chip">HTML</span><span class="chip">GitHub Pages</span></div><div class="row"><a class="ico" href="https://wunmialagbo.github.io/wunmi-alagbo/" target="_blank" rel="noopener" aria-label="Open Wunmi Alagbo" title="Open Wunmi Alagbo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div></div>
-      <div class="card"><h3>Clipwise</h3><p>Free in-browser tool that turns long videos into short, captioned vertical clips.</p><div class="chips"><span class="chip">Web app</span><span class="chip">Video</span></div><div class="row"><a class="ico" href="https://adedoyinadebanjo9-code.github.io/clip/autotest.html" target="_blank" rel="noopener" aria-label="Open Clipwise" title="Open Clipwise"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div></div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Technical Skills</h2>
-    <p class="skill"><span class="k">Fabrication:</span><span class="v">CO₂ laser cutting and engraving (150W/200W), FDM and MSLA 3D printing, DXF/SVG/STL prep, nesting, slicing</span></p>
-    <p class="skill"><span class="k">Electronics:</span><span class="v">Component-level diagnostics, PCB fault tracing, schematic analysis, product electronics assembly</span></p>
-    <p class="skill"><span class="k">Tools:</span><span class="v">LightBurn, Ruida, Inkscape, Bambu Studio, KiCad, FreeCAD, oscilloscope, multimeter, Git/GitHub</span></p>
-  </section>
-
-  <section id="gallery">
-    <h2>Work Photos</h2>
+    <h3 class="subhead">Work photos</h3>
     <div class="gallery">
     <figure><img src="images/laser-head-cutting-densely-nested-parts.webp" width="1000" height="1091" alt="Laser head cutting densely nested parts from a 3 mm acrylic sheet" loading="lazy" decoding="async"><figcaption>CO₂ laser cutting nested parts from 3 mm acrylic, protective film still on.</figcaption></figure>
     <figure><img src="images/clear-acrylic-panels-cut-on-a.webp" width="1000" height="1139" alt="Clear acrylic panels cut on a large-format laser bed" loading="lazy" decoding="async"><figcaption>Clear acrylic panels cut on the large-format CO₂ bed.</figcaption></figure>
@@ -209,8 +212,13 @@ Developed practical production references and nesting methods that reduced mater
     </div>
   </section>
 
-  <section id="electronics">
-    <h2>Electronics</h2>
+  <section id="electronics-repair" class="track">
+    <h2>Electronics &amp; Repair</h2>
+    <h3 class="subhead">Projects</h3>
+    <div class="cards">
+      <div class="card"><h3>Audio Power Amplifier Repair</h3><p>Restored a failed amplifier by building a discrete replacement board with a 2SC5200 transistor.</p><div class="chips"><span class="chip">Analog</span><span class="chip">PCB</span></div><div class="row"><a class="ico" href="mailto:adedoyinadebanjo9@gmail.com?subject=About%20your%20project%3A%20Audio%20Power%20Amplifier%20Repair" aria-label="Ask about Audio Power Amplifier Repair" title="Ask about Audio Power Amplifier Repair"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
+    </div>
+    <h3 class="subhead">Bench and circuit work</h3>
     <div class="gallery">
     <figure><img src="images/bench-with-a-red-uni-t.jpg" width="900" height="952" alt="Bench with a red UNI-T UT136B+ multimeter and a bench power supply reading 4.299 V" loading="lazy" decoding="async"><figcaption>Bench setup with a UNI-T UT136B+ multimeter and a bench power supply reading 4.299 V.</figcaption></figure>
     <figure><img src="images/inside-the-electrical-cabinet-of-a.jpg" width="900" height="675" alt="Inside the electrical cabinet of a CO₂ laser machine: controller, stepper drivers and switching power supplies" loading="lazy" decoding="async"><figcaption>Electrical cabinet of a CO₂ laser machine at META IV, where I repaired the USB port panel.</figcaption></figure>
@@ -220,6 +228,24 @@ Developed practical production references and nesting methods that reduced mater
     <figure><img src="images/kicad-3d-view-of-a-pcb.jpg" width="900" height="715" alt="KiCad 3D view of a PCB layout with a screw terminal block, a TO-220 part, a capacitor and a jack" loading="lazy" decoding="async"><figcaption>KiCad 3D view of a PCB layout with a multi-way screw terminal, a TO-220 part, an electrolytic capacitor and a jack. Part of my battery charger and motor controller circuit work.</figcaption></figure>
     <figure><img src="images/kicad-3d-view-of-a-pcb-2.jpg" width="900" height="505" alt="KiCad 3D view of a PCB layout with two electrolytic capacitors and small surface-mount parts" loading="lazy" decoding="async"><figcaption>KiCad 3D view of a PCB layout with two electrolytic capacitors and several small parts. Part of my battery charger and motor controller circuit work.</figcaption></figure>
     </div>
+  </section>
+
+  <section id="sites">
+    <h2>Web Development</h2>
+    <p class="muted">Built to support the work above: an online electronics store and a fabrication quoting tool.</p>
+    <div class="cards">
+      <div class="card"><h3>DYTRONICS</h3><p>Electronics components storefront with a device repair service.</p><div class="chips"><span class="chip">Supabase</span><span class="chip">Paystack</span></div><div class="row"><a class="ico" href="https://www.dytronics.name.ng" target="_blank" rel="noopener" aria-label="Open DYTRONICS" title="Open DYTRONICS"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div></div>
+      <div class="card"><h3>FabQuote Lagos</h3><p>Web app for quoting fabrication jobs.</p><div class="chips"><span class="chip">HTML</span><span class="chip">Supabase</span></div><div class="row"><a class="ico" href="https://adedoyinadebanjo9-code.github.io/Fabquote/" target="_blank" rel="noopener" aria-label="Open FabQuote Lagos" title="Open FabQuote Lagos"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div></div>
+    </div>
+    <p class="more">Also built: <a href="https://wunmialagbo.github.io/wunmi-alagbo/" target="_blank" rel="noopener">Wunmi Alagbo</a> (single-file site) and <a href="https://adedoyinadebanjo9-code.github.io/clip/autotest.html" target="_blank" rel="noopener">Clipwise</a> (in-browser video clipper).</p>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <p class="skill"><span class="k">Fabrication:</span><span class="v">CO₂ laser cutting and engraving (150W/200W), FDM and MSLA 3D printing, DXF/SVG/STL prep, nesting, slicing</span></p>
+    <p class="skill"><span class="k">Electronics:</span><span class="v">Component-level diagnostics, PCB fault tracing, schematic analysis, product electronics assembly</span></p>
+    <p class="skill"><span class="k">Web:</span><span class="v">HTML, JavaScript, Supabase, Paystack integration, GitHub Pages</span></p>
+    <p class="skill"><span class="k">Tools:</span><span class="v">LightBurn, Ruida, Inkscape, Bambu Studio, KiCad, FreeCAD, oscilloscope, multimeter, Git/GitHub</span></p>
   </section>
 
   <section id="education">
