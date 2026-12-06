@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Money Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap">
+<style>
+:root{--ink:#14110f;--paper:#fff7e8;--pink:#ff4f8b;--lime:#c8f05a;--violet:#6a3df0;--orange:#ff8a2a;--sky:#4cc9f0;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;background:var(--ink);color:var(--paper);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+#setup{max-width:560px;margin:0 auto;padding:28px 20px 40px}
+#setup h1{font-size:clamp(44px,12vw,76px);line-height:.92;margin:12px 0 14px;font-weight:800;letter-spacing:-.03em}
+#setup p{font-size:18px;line-height:1.45;margin:0 0 18px;max-width:46ch}
+textarea{width:100%;height:170px;border-radius:14px;border:2px solid var(--paper);background:transparent;color:var(--paper);padding:14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:14px 24px;font-weight:800;font-size:17px;background:var(--lime);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+#err{color:var(--pink);min-height:24px;margin-top:10px;font-weight:800}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:16px}.chk input{width:20px;height:20px;accent-color:var(--lime)}
+.mbars{display:flex;align-items:flex-end;gap:6px;height:38vh;max-height:320px;margin-top:20px}
+.mbars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-weight:800}
+.mbars i{display:block;width:100%;background:currentColor;border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.gset{margin-top:16px;font-size:16px}.gset summary{cursor:pointer;font-weight:800}.gset label{display:block;margin-top:10px}
+.gset input{display:block;width:100%;margin-top:4px;border-radius:12px;border:2px solid var(--paper);background:transparent;color:var(--paper);padding:10px 12px;font:inherit}
+.gset input:focus-visible,.gset summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.gset p{font-size:14px;opacity:.7;margin:8px 0 0}
+.fine{font-size:14px!important;opacity:.7;margin-top:26px!important}
+#story{position:fixed;inset:0;display:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+#bars{position:absolute;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;gap:5px;z-index:3}
+#bars i{flex:1;height:4px;border-radius:4px;background:rgba(0,0,0,.22);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:currentColor}
+#bars i.done b{width:100%}
+#bars i.cur b{width:100%;transform-origin:left;animation:fill var(--dur,7s) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#close{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 26px);z-index:4;background:none;border:0;color:inherit;font-size:30px;line-height:1;padding:6px 10px}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:90px 26px 60px;transition:background .3s}
+.slide .in{max-width:640px;width:100%;margin:0 auto}
+.small{font-size:clamp(20px,4.6vw,28px);font-weight:400;line-height:1.25;margin:0 0 10px}
+.big{font-size:clamp(52px,15vw,120px);line-height:.9;font-weight:800;letter-spacing:-.035em;margin:0;word-break:break-word}
+.mid{font-size:clamp(34px,9vw,64px);line-height:.98;font-weight:800;letter-spacing:-.025em;margin:0 0 14px}
+.note{font-size:clamp(18px,4.2vw,24px);line-height:1.35;margin:16px 0 0;max-width:30ch}
+.rank{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;font-size:clamp(20px,5vw,28px);font-weight:800}
+.rank li span{font-weight:400;font-size:.75em}
+.rank .bar{grid-column:1/-1;height:12px;border-radius:12px;background:currentColor;transform-origin:left;animation:fill .9s cubic-bezier(.2,.8,.2,1) both}
+.pop{animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.tap{position:absolute;top:0;bottom:0;z-index:2}
+#tl{left:0;width:33%}#tr{right:0;width:67%}
+#ai{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:var(--ink);color:var(--paper);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#aihead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:22px;font-weight:800}
+#aix{background:none;border:0;color:inherit;font-size:32px;line-height:1;padding:4px 10px}
+#aibody{flex:1;overflow-y:auto;padding:6px 20px 16px}
+#aiout{max-width:640px;margin:0 auto}
+.m{white-space:pre-wrap;line-height:1.5;font-size:17px;margin:0 0 16px;max-width:60ch}
+.m.me{background:var(--violet);padding:10px 14px;border-radius:14px;margin-left:auto;width:fit-content;max-width:85%}
+#aierr{color:var(--pink);font-weight:800;padding:0 20px;min-height:0}
+#aichips{display:flex;gap:8px;overflow-x:auto;padding:8px 20px}
+.chip{flex:none;border:2px solid var(--paper);background:transparent;color:var(--paper);border-radius:999px;padding:8px 14px;font-size:15px}
+#aiform{display:flex;gap:10px;padding:8px 20px 14px;max-width:680px;width:100%;margin:0 auto}
+#aiq{flex:1;min-width:0;border-radius:999px;border:2px solid var(--paper);background:transparent;color:var(--paper);padding:12px 18px;font:inherit;font-size:16px}
+#aiq:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="setup">
+  <h1>Your money, wrapped.</h1>
+  <p>Upload a bank statement (PDF), a spreadsheet (Excel or CSV), or paste one line per payment: date, category, amount. We’ll turn it into a story you can tap through.</p>
+  <textarea id="data" aria-label="Spending data" placeholder="2026-01-04, Food, 4500&#10;2026-01-06, Transport, 1200&#10;2026-01-09, Data, 3500"></textarea>
+  <div id="err" role="alert"></div>
+  <div id="msg" role="status" style="margin-top:6px;color:var(--lime);font-weight:800"></div>
+  <label class="chk"><input type="checkbox" id="hide"> Hide amounts in the story, so it’s safe to share</label>
+  <details class="gset"><summary>Gemini settings</summary>
+    <label>API key<input id="gk" type="password" autocomplete="off" placeholder="Paste your Gemini API key"></label>
+    <label>Model<input id="gm" placeholder="gemini-2.5-flash"></label>
+    <p>Saved only in this browser. Get a key at aistudio.google.com/apikey. PDFs and AI review use it when it’s set.</p>
+  </details>
+  <div class="row">
+    <button class="btn" id="go">Play my story</button>
+    <button class="btn alt" id="sample">Try sample data</button>
+    <button class="btn alt" id="aibtn">AI review</button>
+    <button class="btn alt" id="pick">Upload file</button>
+    <input type="file" id="file" accept=".csv,.txt,.xlsx,.xls,.pdf" multiple hidden>
+  </div>
+  <p class="fine">Your files are read on your device and never uploaded. Only the PDF and Excel reader libraries are downloaded when you use them. If you add a Gemini key, uploaded PDFs and AI review requests (a summary and up to 400 transactions) are sent to Google’s Gemini API with your key, which stays in this browser. Without a key, the page uses Claude when it’s opened inside Claude. PDFs must be text-based, not scans, and only debits are counted. Amounts are read as naira.</p>
+</main>
+<section id="story" aria-label="Your money story">
+  <div id="bars"></div>
+  <button id="close" aria-label="Close story">×</button>
+  <div class="tap" id="tl" aria-label="Previous"></div>
+  <div class="tap" id="tr" aria-label="Next"></div>
+  <div id="slide" class="slide"></div>
+</section>
+<section id="ai" aria-label="AI review">
+  <div id="aihead"><span>AI review</span><button id="aix" aria-label="Close AI review">×</button></div>
+  <div id="aibody"><div id="aiout"></div></div>
+  <div id="aierr" role="alert"></div>
+  <div id="aichips"><button class="chip">Where can I cut spending?</button><button class="chip">Plan a monthly budget for me</button><button class="chip">What was my worst month and why?</button></div>
+  <div id="aiform"><input id="aiq" placeholder="Ask about your money" aria-label="Ask about your money"><button class="btn" id="aisend">Ask</button></div>
+</section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var N=function(v){return hide?"₦•••":"₦"+Math.round(v).toLocaleString("en-NG")};
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var rows=[],cred=[],hide=false,slides=[],idx=0,timer=null;
+
+function parse(t){
+  var out=[];
+  t.split(/\r?\n/).forEach(function(l){
+    var p=l.split(",").map(function(s){return s.trim()});
+    if(p.length<3)return;
+    var amt=parseFloat(p[p.length-1].replace(/[₦,\s]/g,""));
+    if(!isFinite(amt)||amt==0)return;
+    var d=new Date(p[0]);
+    out.push({d:isNaN(d)?null:d,cat:p[1]||"Other",amt:Math.abs(amt),inc:amt<0,note:p.length>3?p[2]:""});
+  });
+  return out;
+}
+function sample(){
+  var s=7,r=function(){s=(s*9301+49297)%233280;return s/233280};
+  var cats=[["Food delivery",2200,6500,60,["Chowdeck order","Chowdeck order","KFC Ikeja","Mr Biggs"]],["Transport",800,3500,70,["Bolt ride","Uber trip","Fuel Total"]],["Data and airtime",1500,5000,30,["MTN data bundle","Airtel airtime"]],["Rent",90000,90000,12,["Rent payment"]],["Fun",2000,15000,25,["Cinema Genesis","Club cover","Game night"]],["Shopping",4000,40000,14,["Jumia order","Shein order"]],["Bills",3000,18000,16,["DSTV subscription","IKEDC electricity"]],["Transfers",3000,40000,40,["Transfer to Chidi Okafor","Transfer to Mum","Transfer to Tunde Bakare","Transfer to Amaka Eze","Transfer to Seun Adeyemi"]],["Income",-150000,-150000,12,["Salary from Acme Ltd"]],["Income",-5000,-60000,18,["Transfer from Mum","Transfer from Amaka Eze","Transfer from Tunde Bakare"]]];
+  var lines=[];
+  cats.forEach(function(c){for(var i=0;i<c[3];i++){
+    var m=c[3]==12?i:Math.floor(r()*12),dd=c[3]==12?1:1+Math.floor(r()*27);
+    lines.push("2026-"+String(m+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0")+", "+c[0]+", "+c[4][Math.floor(r()*r()*c[4].length)]+", "+Math.round(c[1]+r()*(c[2]-c[1])));
+  }});
+  lines.sort();return lines.join("\n");
+}
+function personality(c){
+  var k=c.toLowerCase();
+  if(/food|eat|restaurant|delivery|chop/.test(k))return["The Delivery Loyalist","Your kitchen is a rumour. Your riders know your gate by heart."];
+  if(/transport|uber|bolt|fuel|bus|danfo/.test(k))return["The Road Warrior","Lagos traffic funded your year, and you showed up anyway."];
+  if(/data|airtime|network/.test(k))return["The Always Online","Your data bundle works harder than most people."];
+  if(/rent|housing|house/.test(k))return["The Landlord’s Favourite","Home came first. Everything else fit around it."];
+  if(/shop|cloth|fashion/.test(k))return["The Main Character","Every outfit is a plan. Some plans cost more than others."];
+  if(/fun|out|party|entertain/.test(k))return["The Life of the Party","You paid for good memories and got them."];
+  if(/transfer/.test(k))return["The Generous Sender","A lot of your money went into other people’s hands. Mostly on purpose."];
+  return["The "+c+" Devotee","One category clearly had your heart this year."];
+}
+var WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var BANKS=/\b(opay|kuda|palmpay|moniepoint|gtbank|gtb|access|zenith|uba|first ?bank|fcmb|sterling|wema|union|polaris|fidelity|ecobank|stanbic|keystone|bank|plc|ltd|limited|nip|ref|trf)\b/gi;
+function cap(x){return x[0].toUpperCase()+x.slice(1).toLowerCase()}
+function person(t){
+  if(!/transfer|trf|\bnip\b|sent to|send to/i.test(t))return null;
+  var m=t.match(/\bto\s+([A-Za-z][A-Za-z .'\-]{2,40})/i)||t.match(/(?:transfer|trf)\s*(?:from|-|:)?\s*([A-Za-z][A-Za-z .'\-]{2,40})/i);
+  if(!m)return null;
+  var w=m[1].replace(BANKS,"").replace(/[^A-Za-z .'\-]/g,"").trim().split(/\s+/).filter(Boolean).slice(0,3);
+  if(!w.length||w.join("").length<3)return null;
+  return w.map(cap).join(" ");
+}
+function merch(t){
+  if(!t)return null;
+  var w=t.replace(BANKS,"").replace(/[^A-Za-z ]/g," ").trim().split(/\s+/).filter(function(x){return x.length>1}).slice(0,2);
+  return w.length?w.map(cap).join(" "):null;
+}
+function tally(x,ppl,mer,wd,day){
+  var add=function(o,k,a){var e=o[k]||(o[k]={n:0,t:0});e.n++;e.t+=a};
+  var p=person(x.note||""),mc=p?null:merch(x.note||"");
+  if(p)add(ppl,p,x.amt);else if(mc)add(mer,mc,x.amt);
+  if(x.d){add(wd,x.d.getDay(),x.amt);add(day,new Date(x.d.getFullYear(),x.d.getMonth(),x.d.getDate()).getTime(),x.amt)}
+}
+function sender(t){
+  var m=t.match(/\bfrom\s+([A-Za-z][A-Za-z .'\-]{2,40})/i),w;
+  if(m){w=m[1].replace(BANKS,"").replace(/[^A-Za-z .'\-]/g,"").trim().split(/\s+/).filter(Boolean).slice(0,3);if(w.length&&w.join("").length>=3)return w.map(cap).join(" ")}
+  return merch(t);
+}
+function rank(a){var mx=a[0].t;return a.map(function(c,i){return'<li><div>'+esc(c.k)+'</div><span>'+N(c.t)+'</span><div class="bar" style="width:'+Math.max(6,c.t/mx*100)+'%;animation-delay:'+(i*.12)+'s"></div></li>'}).join("")}
+function build(){
+  var tot=0,cat={},mon={},big=rows[0],ppl={},mer={},wd={},day={};
+  rows.forEach(function(x){tot+=x.amt;cat[x.cat]=(cat[x.cat]||0)+x.amt;
+    if(x.d){var m=x.d.getMonth();mon[m]=(mon[m]||0)+x.amt}
+    if(x.amt>big.amt)big=x;tally(x,ppl,mer,wd,day)});
+  var cs=Object.keys(cat).map(function(k){return[k,cat[k]]}).sort(function(a,b){return b[1]-a[1]});
+  var top=cs[0],share=Math.round(top[1]/tot*100),per=personality(top[0]);
+  var ms=Object.keys(mon).map(function(k){return[+k,mon[k]]}).sort(function(a,b){return b[1]-a[1]});
+  var rk=function(o,by){return Object.keys(o).map(function(k){return{k:k,n:o[k].n,t:o[k].t}}).sort(function(a,b){return b[by]-a[by]})};
+  var pl=rk(ppl,"t"),pp=pl[0],mt=rk(mer,"t")[0],mf=rk(mer,"n")[0],wk=rk(wd,"t")[0],bd=rk(day,"t")[0];
+  var dk=Object.keys(day).map(Number).sort(function(a,b){return a-b}),st=0,cu=0;
+  dk.forEach(function(t,i){cu=(i&&Math.round((t-dk[i-1])/864e5)==1)?cu+1:1;if(cu>st)st=cu});
+  var ds=rows.filter(function(x){return x.d}).map(function(x){return+x.d}),span=ds.length?Math.round((Math.max.apply(null,ds)-Math.min.apply(null,ds))/864e5)+1:0,free=span-dk.length;
+  var snd={},inc=0;
+  cred.forEach(function(x){inc+=x.amt;var k=sender(x.note||"");if(k){var e=snd[k]||(snd[k]={n:0,t:0});e.n++;e.t+=x.amt}});
+  var sl=rk(snd,"t");
+  var S=[];
+  S.push({bg:"var(--violet)",fg:"var(--lime)",h:'<p class="small">Your year in money</p><h2 class="big pop">Let’s see where it went.</h2><p class="note">'+rows.length+' payments. Tap to begin.</p>'});
+  S.push({bg:"var(--pink)",fg:"var(--ink)",h:'<p class="small">This year you spent</p><h2 class="big" data-count="'+tot+'">'+N(0)+'</h2><p class="note">That’s about '+N(tot/12)+' a month.</p>'});
+  S.push({bg:"var(--lime)",fg:"var(--ink)",h:'<p class="small">Your biggest category was</p><h2 class="mid pop">'+esc(top[0])+'</h2><h2 class="big">'+share+'%</h2><p class="note">of everything you spent, '+N(top[1])+' in total.</p>'});
+  var mx=cs[0][1],li=cs.slice(0,5).map(function(c,i){return'<li><div>'+esc(c[0])+'</div><span>'+N(c[1])+'</span><div class="bar" style="width:'+Math.max(6,c[1]/mx*100)+'%;animation-delay:'+(i*.12)+'s"></div></li>'}).join("");
+  S.push({bg:"var(--orange)",fg:"var(--ink)",h:'<p class="small">Your top '+Math.min(5,cs.length)+'</p><ul class="rank">'+li+'</ul>'});
+  var BN='font-size:clamp(44px,12vw,92px)';
+  if(pp){S.push({bg:"var(--lime)",fg:"var(--ink)",h:'<p class="small">The person you sent the most money to</p><h2 class="mid pop" style="'+BN+'">'+esc(pp.k)+'</h2><p class="note">'+N(pp.t)+' across '+pp.n+' transfer'+(pp.n>1?'s':'')+'.</p>'});
+    if(pl.length>1)S.push({bg:"var(--violet)",fg:"var(--lime)",h:'<p class="small">Your top '+Math.min(5,pl.length)+' people</p><ul class="rank">'+rank(pl.slice(0,5))+'</ul>'})}
+  if(mt){S.push({bg:"var(--pink)",fg:"var(--ink)",h:'<p class="small">The place that took the most of your money</p><h2 class="mid pop" style="'+BN+'">'+esc(mt.k)+'</h2><p class="note">'+N(mt.t)+' over '+mt.n+' payment'+(mt.n>1?'s':'')+'.</p>'});
+    if(mf.k!==mt.k)S.push({bg:"var(--orange)",fg:"var(--ink)",h:'<p class="small">The one you couldn’t stay away from</p><h2 class="mid pop" style="'+BN+'">'+esc(mf.k)+'</h2><p class="note">'+mf.n+' payments, '+N(mf.t)+' in all.</p>'})}
+  S.push({bg:"var(--sky)",fg:"var(--ink)",h:'<p class="small">Your single biggest spend</p><h2 class="big pop">'+N(big.amt)+'</h2><p class="note">'+esc(big.cat)+(big.note?", "+esc(big.note):"")+(big.d?", on "+big.d.getDate()+" "+MONTHS[big.d.getMonth()]:"")+'.</p>'});
+  if(ms.length)S.push({bg:"var(--ink)",fg:"var(--paper)",h:'<p class="small">Your most expensive month</p><h2 class="big pop" style="color:var(--pink)">'+MONTHS[ms[0][0]]+'</h2><p class="note">You spent '+N(ms[0][1])+'.</p>'});
+  if(ms.length>1){var lo=ms[ms.length-1],cut=Math.round((1-lo[1]/ms[0][1])*100);
+    S.push({bg:"var(--sky)",fg:"var(--ink)",h:'<p class="small">The month you spent the least</p><h2 class="big pop">'+MONTHS[lo[0]]+'</h2><p class="note">'+N(lo[1])+', which is '+cut+'% less than '+MONTHS[ms[0][0]]+'.</p>'});
+    var mm=[];for(var q=0;q<12;q++)mm.push(mon[q]||0);var mxm=Math.max.apply(null,mm);
+    S.push({bg:"var(--paper)",fg:"var(--ink)",h:'<p class="small">Month by month</p><div class="mbars">'+mm.map(function(v,q){return'<div><i style="height:'+Math.max(3,v/mxm*100)+'%;'+(q==ms[0][0]?'background:var(--pink)':q==lo[0]?'background:var(--violet)':'')+'"></i><b>'+MONTHS[q][0]+'</b></div>'}).join("")+'</div><p class="note">Pink was your priciest month. Purple was your lowest.</p>'})}
+  if(wk){var bt=new Date(+bd.k);S.push({bg:"var(--lime)",fg:"var(--ink)",h:'<p class="small">Your most expensive day of the week</p><h2 class="big pop">'+WD[wk.k]+'</h2><p class="note">'+N(wk.t)+' left your account on '+WD[wk.k]+'s. Your costliest single day was '+bt.getDate()+' '+MONTHS[bt.getMonth()]+', at '+N(bd.t)+'.</p>'})}
+  if(span>1)S.push({bg:"var(--orange)",fg:"var(--ink)",h:'<p class="small">Days you spent nothing</p><h2 class="big pop">'+free+'</h2><p class="note">Out of '+span+' days. Your longest run of spending every day lasted '+st+' day'+(st>1?'s':'')+'.</p>'});
+  if(cred.length){S.push({bg:"var(--ink)",fg:"var(--lime)",h:'<p class="small">Money in, money out</p><h2 class="mid pop">'+N(inc)+' came in</h2><h2 class="mid">'+N(tot)+' went out</h2><p class="note">'+(inc>=tot?'You kept '+N(inc-tot)+', which is '+Math.round((inc-tot)/inc*100)+'% of what came in.':'You spent '+N(tot-inc)+' more than came in.')+'</p>'});
+    if(sl.length){var tp=sl[0];S.push({bg:"var(--pink)",fg:"var(--ink)",h:'<p class="small">The account that sent you the most money</p><h2 class="mid pop" style="'+BN+'">'+esc(tp.k)+'</h2><p class="note">'+N(tp.t)+' across '+tp.n+' payment'+(tp.n>1?'s':'')+'.</p>'})}}
+  S.push({bg:"var(--violet)",fg:"var(--lime)",h:'<p class="small">Your money personality</p><h2 class="mid pop">'+esc(per[0])+'</h2><p class="note">'+per[1]+'</p>'});
+  var sum="My Money Wrapped 2026: I spent "+N(tot)+". Top category: "+top[0]+" ("+share+"%). Personality: "+per[0]+"."+(pp?" Sent the most money to "+pp.k+".":"");
+  S.push({bg:"var(--paper)",fg:"var(--ink)",h:'<p class="small">That’s your year</p><h2 class="mid">'+N(tot)+' spent. '+esc(per[0])+'.</h2><div class="row"><button class="btn" id="copy" style="background:var(--ink);color:var(--paper)">Copy my summary</button><button class="btn alt" id="again" style="color:var(--ink);border-color:var(--ink)">Edit my data</button><button class="btn alt" id="airev" style="color:var(--ink);border-color:var(--ink)">AI review</button></div>',sum:sum});
+  return S;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function show(i){
+  idx=Math.max(0,Math.min(slides.length-1,i));
+  var s=slides[idx],el=$("slide"),st=$("story");
+  st.style.background=s.bg;st.style.color=s.fg;
+  el.innerHTML='<div class="in">'+s.h+'</div>';
+  var b=$("bars");b.innerHTML="";
+  slides.forEach(function(_,j){var e=document.createElement("i");e.innerHTML="<b></b>";if(j<idx)e.className="done";else if(j==idx&&idx<slides.length-1&&!calm)e.className="cur";else if(j==idx)e.className="done";b.appendChild(e)});
+  var c=el.querySelector("[data-count]");
+  if(c){var T=+c.getAttribute("data-count"),t0=performance.now();
+    (function f(n){var p=calm?1:Math.min(1,(n-t0)/1500);c.textContent=N(T*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+  var cp=$("copy");
+  if(cp){cp.onclick=function(){try{navigator.clipboard.writeText(s.sum).then(function(){cp.textContent="Copied"},function(){cp.textContent="Copy failed"})}catch(e){cp.textContent="Copy failed"}};
+    $("again").onclick=close;$("airev").onclick=function(){openAI(true)}}
+  clearTimeout(timer);
+  if(!calm&&idx<slides.length-1)timer=setTimeout(function(){show(idx+1)},7000);
+}
+function open(){
+  var r=parse($("data").value);
+  if(!r.length){$("err").textContent="No valid lines found. Use: date, category, amount.";return}
+  $("err").textContent="";hide=$("hide").checked;rows=r.filter(function(x){return!x.inc});cred=r.filter(function(x){return x.inc});if(!rows.length){rows=r.map(function(x){x.inc=false;return x});cred=[]}slides=build();
+  $("setup").style.display="none";$("story").style.display="block";show(0);
+}
+function close(){clearTimeout(timer);$("story").style.display="none";$("setup").style.display="block"}
+var LIBS={pdflib:"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",xlsx:"https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",pdf:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",pdfw:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"};
+function lib(u){return new Promise(function(ok,no){if(document.querySelector('script[src="'+u+'"]'))return ok();var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=function(){no(new Error("Could not load the file reader. Check your connection and try again."))};document.head.appendChild(s)})}
+var CATS=[["Food",/food|chowdeck|kfc|chicken|pizza|dominos|restaurant|bukka|biggs|shawarma|cafe|bakery|grocer|supermarket|shoprite|spar\b/i],["Transport",/uber|bolt|indrive|fuel|petrol|filling|transport|\bbus\b|brt|keke/i],["Data and airtime",/mtn|airtel|\bglo\b|9mobile|airtime|\bdata\b|smile|spectranet/i],["Bills",/dstv|gotv|startimes|showmax|netflix|spotify|ikedc|ekedc|electric|nepa|prepaid|water|insurance|subscription/i],["Shopping",/jumia|konga|shop|store|mall|amazon|aliexpress|temu|shein/i],["Rent",/rent|landlord|lease/i]];
+function guess(t){if(/transfer|trf|\bnip\b/i.test(t))return "Transfers";for(var i=0;i<CATS.length;i++)if(CATS[i][1].test(t))return CATS[i][0];return "Transfers and other"}
+var AMT=/^[₦N]?-?\d[\d,]*\.\d{2}$/;
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function num(v){return typeof v=="number"?v:parseFloat(String(v).replace(/[₦,\s]/g,""))}
+function pdate(t){
+  var m=t.match(/\d{4}-\d{2}-\d{2}/);if(m)return{raw:m[0],iso:m[0]};
+  m=t.match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})\b/);
+  if(m&&+m[1]<=31&&+m[2]<=12){var y=+m[3];if(y<100)y+=2000;return{raw:m[0],iso:y+"-"+pad(+m[2])+"-"+pad(+m[1])}}
+  m=t.match(/\b(\d{1,2})[ \-]([A-Za-z]{3})[a-z]*[ ,\-]+(\d{4})\b/);
+  if(m){var k=MONTHS.findIndex(function(x){return x.slice(0,3).toLowerCase()==m[2].toLowerCase()});if(k>=0)return{raw:m[0],iso:m[3]+"-"+pad(k+1)+"-"+pad(+m[1])}}
+  return null;
+}
+async function readPdf(buf){
+  await lib(LIBS.pdfw);await lib(LIBS.pdf);
+  pdfjsLib.GlobalWorkerOptions.workerSrc=LIBS.pdfw;
+  var doc;
+  try{doc=await pdfjsLib.getDocument({data:buf}).promise}catch(e){throw new Error(e&&e.name=="PasswordException"?"This PDF is password protected. Remove the password and try again.":"Could not open this PDF.")}
+  var out=[],cols=null,seen=0;
+  for(var p=1;p<=doc.numPages;p++){
+    var tc=await(await doc.getPage(p)).getTextContent();
+    var its=tc.items.filter(function(i){return i.str.trim()}).map(function(i){return{s:i.str.trim(),x:i.transform[4],y:i.transform[5],w:i.width}});
+    seen+=its.length;
+    its.sort(function(a,b){return b.y-a.y||a.x-b.x});
+    var lines=[];
+    its.forEach(function(i){var L=lines[lines.length-1];if(L&&Math.abs(L.y-i.y)<=3)L.it.push(i);else lines.push({y:i.y,it:[i]})});
+    lines.forEach(function(L){
+      L.it.sort(function(a,b){return a.x-b.x});
+      var txt=L.it.map(function(i){return i.s}).join(" ");
+      var cx=function(re){var f=L.it.filter(function(i){return re.test(i.s)})[0];return f?f.x+f.w/2:null};
+      var dx=cx(/debit|withdraw/i),rx=cx(/credit|deposit/i);
+      if(dx!==null&&rx!==null){cols={d:dx,c:rx,b:cx(/balance/i)};return}
+      var dt=pdate(txt);if(!dt)return;
+      var am=L.it.filter(function(i){return AMT.test(i.s)});
+      if(!am.length)return;
+      var spend=null,cr=null;
+      if(cols){
+        am.forEach(function(a){var ax=a.x+a.w/2,best="d",bd=Math.abs(ax-cols.d);
+          if(Math.abs(ax-cols.c)<bd){best="c";bd=Math.abs(ax-cols.c)}
+          if(cols.b!==null&&Math.abs(ax-cols.b)<bd)best="b";
+          if(best=="d"&&spend===null)spend=a.s;if(best=="c"&&cr===null)cr=a.s});
+      }else if(/credit|deposit|received|inflow|\bcr\b/i.test(txt)){cr=am[0].s}else{spend=am[0].s}
+      if(spend===null&&cr===null)return;
+      var amt=parseFloat((spend||cr).replace(/[₦N,\-]/g,""))*(spend===null?-1:1);
+      var desc=L.it.filter(function(i){return !AMT.test(i.s)}).map(function(i){return i.s}).join(" ").replace(dt.raw,"").replace(/\d{1,2}:\d{2}(:\d{2})?/g,"").replace(/,/g," ").replace(/\s+/g," ").trim().slice(0,40);
+      if(amt)out.push([dt.iso,amt<0?"Income":guess(desc)].concat(desc?[desc]:[]).concat([amt]).join(", "));
+    });
+  }
+  if(!seen)throw new Error("No text found in this PDF. Scanned statements aren’t supported; export it as a PDF from your bank app, or use Excel or CSV.");
+  return out;
+}
+async function readXlsx(buf){
+  await lib(LIBS.xlsx);
+  var wb=XLSX.read(buf,{type:"array",cellDates:true}),out=[];
+  wb.SheetNames.forEach(function(n){
+    var a=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""}),h=-1,c={};
+    for(var i=0;i<Math.min(a.length,15)&&h<0;i++){
+      var r=a[i].map(function(v){return String(v).toLowerCase()});
+      var f=function(re){for(var j=0;j<r.length;j++)if(re.test(r[j]))return j;return -1};
+      var d=f(/date|time/),m=f(/debit|withdraw/),am=m>=0?m:f(/amount|spent|expense/);
+      if(d>=0&&am>=0){h=i;c={d:d,a:am,debit:m>=0,cr:f(/credit|deposit|money in|received/),c:f(/categor|type/),n:f(/desc|narrat|detail|remark|merchant|payee|note/)}}
+    }
+    if(h<0){c={d:0,c:1,a:2,debit:false,cr:-1,n:-1}}
+    var rows=a.slice(h+1),neg=!c.debit&&rows.some(function(r){return num(r[c.a])<0});
+    rows.forEach(function(r){
+      var v=r[c.d],dt=v instanceof Date?v:new Date(v);
+      if(isNaN(dt))return;
+      var amt=num(r[c.a]),inc=false;if(c.cr>=0&&!(amt>0)){var cv=num(r[c.cr]);if(cv>0){amt=cv;inc=true}}
+      if(neg&&!inc){if(amt>=0)inc=true;else amt=-amt}
+      if(!(amt>0))return;
+      var desc=c.n>=0?String(r[c.n]).replace(/,/g," ").trim().slice(0,40):"";
+      var cat=c.c>=0&&String(r[c.c]).trim()?String(r[c.c]).replace(/,/g," ").trim():guess(desc);if(inc)cat="Income";
+      out.push([iso(dt),cat].concat(desc?[desc]:[]).concat([inc?-amt:amt]).join(", "));
+    });
+  });
+  return out;
+}
+var CATNAMES="Food, Transport, Data and airtime, Bills, Shopping, Rent, Fun, Transfers, Income, Other";
+var PROMPT="You extract transactions from a Nigerian bank or wallet statement. Return ONLY a JSON array with no commentary. Each item is {\"date\":\"YYYY-MM-DD\",\"description\":\"merchant or counterparty, max 40 characters, no commas\",\"amount\":number above 0 in naira,\"type\":\"debit\" or \"credit\",\"category\":one of "+CATNAMES+"}. Dates are day-first. Include every transaction exactly once and never invent or merge rows. Skip opening and closing balances, totals, headers, footers and summaries. Amounts tagged [D] sit in the debit column, [C] in the credit column and [B] in the balance column. When the columns are unclear, use the running balance to decide whether money left or came in. Use Income for credits and Transfers for transfers to people.";
+async function pdfLinesOf(buf){
+  await lib(LIBS.pdfw);await lib(LIBS.pdf);
+  pdfjsLib.GlobalWorkerOptions.workerSrc=LIBS.pdfw;
+  var doc;
+  try{doc=await pdfjsLib.getDocument({data:buf}).promise}catch(e){throw new Error(e&&e.name=="PasswordException"?"This PDF is password protected. Remove the password and try again.":"Could not open this PDF.")}
+  var out=[],cols=null;
+  for(var p=1;p<=doc.numPages;p++){
+    var tc=await(await doc.getPage(p)).getTextContent();
+    var its=tc.items.filter(function(i){return i.str.trim()}).map(function(i){return{s:i.str.trim(),x:i.transform[4],y:i.transform[5],w:i.width}});
+    its.sort(function(a,b){return b.y-a.y||a.x-b.x});
+    var lines=[];
+    its.forEach(function(i){var L=lines[lines.length-1];if(L&&Math.abs(L.y-i.y)<=3)L.it.push(i);else lines.push({y:i.y,it:[i]})});
+    lines.forEach(function(L){
+      L.it.sort(function(a,b){return a.x-b.x});
+      var cx=function(re){var f=L.it.filter(function(i){return re.test(i.s)})[0];return f?f.x+f.w/2:null};
+      var dx=cx(/debit|withdraw/i),rx=cx(/credit|deposit/i);
+      if(dx!==null&&rx!==null)cols={d:dx,c:rx,b:cx(/balance/i)};
+      out.push(L.it.map(function(i){var t=i.s;
+        if(cols&&AMT.test(t)){var ax=i.x+i.w/2,b="D",bd=Math.abs(ax-cols.d);if(Math.abs(ax-cols.c)<bd){b="C";bd=Math.abs(ax-cols.c)}if(cols.b!==null&&Math.abs(ax-cols.b)<bd)b="B";t+="["+b+"]"}
+        return t}).join(" "));
+    });
+  }
+  return{doc:doc,lines:out};
+}
+function toLines(a){
+  if(!Array.isArray(a))return[];
+  var ok=CATNAMES.split(", ");
+  return a.filter(function(t){return t&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&+t.amount>0}).map(function(t){
+    var d=String(t.description||"").replace(/,/g," ").replace(/\s+/g," ").trim().slice(0,40),cr=t.type=="credit",
+    c=cr?"Income":(ok.indexOf(t.category)>=0&&t.category!="Income"?t.category:guess(d));
+    return[t.date,c].concat(d?[d]:[]).concat([cr?-(+t.amount):+t.amount]).join(", ");
+  });
+}
+async function aiScan(sm,doc){
+  var lim=await sm.limits(),im=lim&&lim.images;
+  if(!im)throw new Error("This looks like a scanned PDF, and reading images isn’t available here.");
+  var out=[],per=Math.min(im.maxCount||3,3);
+  for(var p=1;p<=doc.numPages;p+=per){
+    var blobs=[];
+    for(var q=p;q<Math.min(p+per,doc.numPages+1);q++){
+      var pg=await doc.getPage(q),vp=pg.getViewport({scale:1.6}),cv=document.createElement("canvas");
+      cv.width=vp.width;cv.height=vp.height;
+      await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+      blobs.push(await new Promise(function(ok){cv.toBlob(ok,"image/jpeg",.8)}));
+    }
+    $("msg").textContent="AI is reading scanned pages "+p+" to "+(p+blobs.length-1)+" of "+doc.numPages+"…";
+    out=out.concat(toLines(await sm.json(PROMPT+"\n\nThe statement pages are attached as images.",{images:blobs,cache:false})));
+  }
+  return out;
+}
+async function aiPdf(sm,buf){
+  var r=await pdfLinesOf(buf),chunks=[],cur="";
+  r.lines.forEach(function(l){if(cur.length+l.length>20000){chunks.push(cur);cur=""}cur+=l+"\n"});
+  if(cur.trim())chunks.push(cur);
+  if(!chunks.length)return aiScan(sm,r.doc);
+  var out=[];
+  for(var i=0;i<chunks.length;i++){
+    $("msg").textContent="AI is reading your statement, part "+(i+1)+" of "+chunks.length+"…";
+    out=out.concat(toLines(await sm.json(PROMPT+"\n\nSTATEMENT TEXT:\n"+chunks[i])));
+  }
+  return out;
+}
+function gkey(){try{return(localStorage.getItem("gk")||"").trim()}catch(e){return""}}
+function gmodel(){try{return(localStorage.getItem("gm")||"").trim()||"gemini-2.5-flash"}catch(e){return"gemini-2.5-flash"}}
+async function gcall(body){
+  var r;
+  try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(gmodel())+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":gkey()},body:JSON.stringify(body)})}
+  catch(e){throw{code:"gemini",message:"Could not reach Gemini. Check your connection and any restrictions on your API key."}}
+  var j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw{code:"gemini",message:(j.error&&j.error.message)||("HTTP "+r.status)};
+  var c=j.candidates&&j.candidates[0],t=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join(""):"";
+  if(!t)throw{code:"gemini",message:"Gemini returned nothing"+(j.promptFeedback&&j.promptFeedback.blockReason?" ("+j.promptFeedback.blockReason+")":"")+"."};
+  return t;
+}
+function gemAdapter(){
+  return async function(input,o){
+    var m=(typeof input=="string"?[{role:"user",content:input}]:input).map(function(x){return{role:x.role=="assistant"?"model":"user",parts:[{text:x.content}]}});
+    var t=await gcall({contents:m});
+    if(o&&o.onText)o.onText({text:t});
+    return{text:t};
+  };
+}
+async function geminiPdf(buf){
+  await lib(LIBS.pdflib);
+  var src;
+  try{src=await PDFLib.PDFDocument.load(buf,{ignoreEncryption:true})}catch(e){throw new Error("Could not read this PDF. If it has a password, remove it and try again.")}
+  var n=src.getPageCount(),per=5,out=[],gp=PROMPT.replace(/Amounts tagged[^.]*\./,"");
+  var schema={type:"ARRAY",items:{type:"OBJECT",properties:{date:{type:"STRING"},description:{type:"STRING"},amount:{type:"NUMBER"},type:{type:"STRING",enum:["debit","credit"]},category:{type:"STRING"}},required:["date","description","amount","type","category"]}};
+  for(var s=0;s<n;s+=per){
+    var e2=Math.min(s+per,n),part=await PDFLib.PDFDocument.create(),idxs=[];
+    for(var k=s;k<e2;k++)idxs.push(k);
+    (await part.copyPages(src,idxs)).forEach(function(p){part.addPage(p)});
+    var b64=await part.saveAsBase64();
+    $("msg").textContent="Gemini is reading pages "+(s+1)+" to "+e2+" of "+n+"…";
+    var t=await gcall({contents:[{role:"user",parts:[{inlineData:{mimeType:"application/pdf",data:b64}},{text:gp}]}],generationConfig:{temperature:0,responseMimeType:"application/json",responseSchema:schema}});
+    var arr;try{arr=JSON.parse(t)}catch(e){throw{code:"gemini",message:"Gemini’s reply for pages "+(s+1)+" to "+e2+" wasn’t valid data. Try again."}}
+    out=out.concat(toLines(arr));
+  }
+  return out;
+}
+async function load(fs){
+  $("err").textContent="";$("msg").textContent="Reading your file…";
+  var all=[],csvOnly=true;
+  for(var k=0;k<fs.length;k++){var f=fs[k],ext=f.name.split(".").pop().toLowerCase();
+    try{
+      if(ext=="pdf"){csvOnly=false;var pb=await f.arrayBuffer(),sm=gkey()?null:await getSample(),rr=gkey()?await geminiPdf(pb.slice(0)):null;
+        if(sm){try{rr=await aiPdf(sm,pb.slice(0))}catch(e){if(e&&e.message&&!e.code)throw e;$("msg").textContent="AI reading wasn’t available ("+((e&&e.code)||"error")+"). Using the basic reader instead…"}}
+        all=all.concat(rr&&rr.length?rr:await readPdf(pb.slice(0)))}
+      else if(ext=="xlsx"||ext=="xls"){csvOnly=false;all=all.concat(await readXlsx(await f.arrayBuffer()))}
+      else all=all.concat((await f.text()).split(/\r?\n/).filter(Boolean));
+    }catch(e){$("msg").textContent="";$("err").textContent=f.name+": "+(e&&e.message?e.message:"could not read this file.");return}
+  }
+  $("data").value=all.join("\n");$("msg").textContent="";
+  var n=parse($("data").value).length;
+  if(!n){$("err").textContent="No spending lines found. Try a text-based statement, or a file with date, category and amount columns.";return}
+  if(csvOnly)open();else{var pr=parse($("data").value),o=0,ii=0;pr.forEach(function(x){if(x.inc)ii+=x.amt;else o+=x.amt});$("msg").textContent="Loaded "+n+" lines: "+N(o)+" out and "+N(ii)+" in. Compare these with the totals on your statement, fix anything in the box, then press Play my story."}
+}
+var INSTR="You are a warm, sharp personal-finance coach reviewing one person’s money in Nigeria (amounts are naira). Use only the data below and never invent numbers. Write plain text with no markdown symbols and short paragraphs. Start with a one-line verdict. Then give three specific things that stood out, with figures. Then three realistic ways to spend less, suited to life in Lagos. End with one thing they did well. Keep it under 260 words, add one short line saying this is not financial advice, and keep the tone friendly with a little humour.";
+var hist=[],busy=false,SM=null;
+function facts(){
+  var tot=0,inc=0,cat={},mon={},ppl={},mer={},wd={},day={},snd={};
+  var add=function(o,k,a){var e=o[k]||(o[k]={n:0,t:0});e.n++;e.t+=a};
+  rows.forEach(function(x){tot+=x.amt;add(cat,x.cat,x.amt);if(x.d)add(mon,MONTHS[x.d.getMonth()],x.amt);tally(x,ppl,mer,wd,day)});
+  cred.forEach(function(x){inc+=x.amt;var k=sender(x.note||"");if(k)add(snd,k,x.amt)});
+  var L=function(t,o,n){var a=Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(a,b){return b[1].t-a[1].t}).slice(0,n||8);return t+": "+(a.map(function(e){return e[0]+" "+Math.round(e[1].t)+" ("+e[1].n+"x)"}).join("; ")||"none")};
+  var wdn={};Object.keys(wd).forEach(function(k){wdn[WD[k]]=wd[k]});
+  var ln=rows.map(function(x){return(x.d?iso(x.d):"?")+","+x.cat+","+(x.note||"")+","+x.amt}).concat(cred.map(function(x){return(x.d?iso(x.d):"?")+",Income,"+(x.note||"")+","+(-x.amt)})).slice(0,400);
+  return ["Total spent: "+Math.round(tot)+" over "+rows.length+" payments.","Total received: "+Math.round(inc),L("Spending by category",cat),L("Spending by month",mon,12),L("Spending by weekday",wdn,7),L("People the user sent money to",ppl),L("Top merchants",mer),L("Accounts that sent the user money",snd),"Transactions (date,category,description,amount; negative means money received), first "+ln.length+":\n"+ln.join("\n")].join("\n");
+}
+async function getSample(){if(gkey())return gemAdapter();if(SM!==null)return SM||null;try{SM=(typeof claude!=="undefined"&&await claude.use("sample"))||false}catch(e){SM=false}return SM||null}
+function say(role,txt){var d=document.createElement("div");d.className="m "+role;d.textContent=txt;$("aiout").appendChild(d);$("aibody").scrollTop=$("aibody").scrollHeight;return d}
+async function ask(q,first){
+  if(busy)return;
+  var sm=await getSample();
+  if(!sm){$("aierr").textContent="Add your Gemini API key under Gemini settings to use AI review.";return}
+  busy=true;$("aierr").textContent="";
+  if(!first)say("me",q);
+  hist.push({role:"user",content:q});
+  var box=say("ai","Thinking…");
+  try{
+    var res=await sm(hist,{cache:false,onText:function(o){box.textContent=o.text;$("aibody").scrollTop=$("aibody").scrollHeight}});
+    box.textContent=res.text;hist.push({role:"assistant",content:res.text});
+  }catch(e){box.remove();hist.pop();$("aierr").textContent=e&&e.code=="not_granted"?"AI access was declined. Reload the page and allow it to use AI review.":e&&e.code=="rate_limited"?"Too many requests. Wait a moment and try again.":e&&e.code=="gemini"?"Gemini error: "+e.message:"The review failed. Try again."}
+  busy=false;
+}
+function prep(){var r=parse($("data").value);if(!r.length){$("err").textContent="Add some spending first, then press AI review.";return false}$("err").textContent="";rows=r.filter(function(x){return!x.inc});cred=r.filter(function(x){return x.inc});if(!rows.length){rows=r.map(function(x){x.inc=false;return x});cred=[]}return true}
+function openAI(ready){
+  if(!ready&&!prep())return;
+  $("ai").style.display="flex";
+  if(busy)return;
+  hist=[];$("aiout").innerHTML="";$("aierr").textContent="";
+  ask(INSTR+"\n\nDATA:\n"+facts()+"\n\nWrite the review now.",true);
+}
+function send(q){q=(q||$("aiq").value).trim();if(!q||busy||!hist.length)return;$("aiq").value="";ask(q,false)}
+$("aibtn").onclick=function(){openAI(false)};
+$("aix").onclick=function(){$("ai").style.display="none"};
+$("aisend").onclick=function(){send()};
+$("aiq").onkeydown=function(e){if(e.key=="Enter")send()};
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){send(b.textContent)}});
+try{$("gk").value=localStorage.getItem("gk")||"";$("gm").value=localStorage.getItem("gm")||""}catch(e){}
+["gk","gm"].forEach(function(id){$(id).oninput=function(){try{localStorage.setItem(id,$(id).value.trim())}catch(e){}}});
+$("go").onclick=open;
+$("sample").onclick=function(){$("data").value=sample();open()};
+$("pick").onclick=function(){$("file").click()};
+$("file").onchange=function(e){var fs=Array.prototype.slice.call(e.target.files);e.target.value="";if(fs.length)load(fs)};
+$("tr").onclick=function(){show(idx+1)};
+$("tl").onclick=function(){show(idx-1)};
+$("close").onclick=close;
+document.addEventListener("keydown",function(e){if($("ai").style.display==="flex"||$("story").style.display!=="block")return;
+  if(e.key=="ArrowRight"||e.key==" ")show(idx+1);else if(e.key=="ArrowLeft")show(idx-1);else if(e.key=="Escape")close()});
+})();
+</script>
+</body>
+</html>
