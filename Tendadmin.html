@@ -155,7 +155,10 @@ async function shrink(file){const im=await createImageBitmap(file),r=Math.min(1,
   return new Promise(res=>c.toBlob(res,"image/jpeg",.85))}
 let editing=null;
 function setEdit(p){editing=p?p.id:null;const f=$("pf");
-  if(p){f.name.value=p.name;f.department.value=p.department;f.price.value=p.price;f.stock.value=p.stock;f.image_url.value=p.image_url||"";f.photo.value="";$("pv").src=p.image_url||"";$("pv").classList.toggle("hide",!p.image_url);f.description.value=p.description||"";f.scrollIntoView({behavior:"smooth"})}
+  if(p){f.name.value=p.name;
+    /* a product in a hidden category has no option in the list: add it so the form can still be saved */
+    if(![...f.department.options].some(o=>o.value===p.department)){const o=document.createElement("option");o.value=p.department;o.textContent=p.department+" (hidden)";f.department.appendChild(o)}
+    f.department.value=p.department;f.price.value=p.price;f.stock.value=p.stock;f.image_url.value=p.image_url||"";f.photo.value="";$("pv").src=p.image_url||"";$("pv").classList.toggle("hide",!p.image_url);f.description.value=p.description||"";f.scrollIntoView({behavior:"smooth"})}
   else{f.reset();$("pv").classList.add("hide")}
   $("ps").textContent=p?"Update product":"Save product";$("pc").classList.toggle("hide",!p);$("ph").textContent=p?"Edit product":"Add a product"}
 $("pc").onclick=()=>setEdit(null);
