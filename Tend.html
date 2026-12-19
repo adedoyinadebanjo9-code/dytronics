@@ -297,7 +297,7 @@ function shop(){
   return '<div class="wrap"><div class="ph-head"><div class="crumb"><a href="#/">Home</a> / Shop all</div><h1>Shop all</h1><p>'+products.length+' products across '+cats.length+' departments.</p></div>'+subnav("all")+grid(products)+'<div style="height:64px"></div></div>';
 }
 function dept(slug){
-  const c=cats.find(x=>x.slug===slug); if(!c)return nf();
+  const k=String(slug||"").toLowerCase(), c=cats.find(x=>x.slug.toLowerCase()===k||slugify(x.label)===k); if(!c)return nf();
   document.title=c.label+" | TEND";
   return '<div class="wrap"><div class="ph-head"><div class="crumb"><a href="#/">Home</a> / <a href="#/shop">Shop</a> / '+esc(c.label)+'</div><h1>'+esc(c.label)+'</h1></div>'+subnav(slug)+grid(inDept(c.label))+'<div style="height:64px"></div></div>';
 }
@@ -320,14 +320,19 @@ function about(){
   +'<div class="prose" style="padding-bottom:48px"><h2 style="margin-bottom:12px">Fewer choices. Better ones.</h2><p>Most shelves give you fifteen versions of the same thing. We pick the one to three brands that have proven themselves, from verified independent Nigerian makers and trusted global names, and stock those.</p></div>'
   +'<div class="prose" id="ordering" style="padding-bottom:72px"><h2 style="margin-bottom:12px">How ordering works</h2><p>Pick what you need and place your order from the cart. We call you to confirm it before delivery. Everything is sold open-stock, so you can buy exactly what you need.</p></div></div>';
 }
-const nf=()=>{document.title="Not found | TEND";return '<div class="wrap"><div class="ph-head"><h1>We could not find that page</h1><p><a class="more" href="#/shop">Go to the shop</a></p></div><div style="height:48px"></div></div>'};
+const nf=()=>{document.title="Not found | TEND";return '<div class="wrap"><div class="ph-head"><h1>We could not find that page</h1><p><a class="more" href="#/shop">Go to the shop</a> &nbsp; <a class="more" href="#/">Home</a></p></div><div style="height:48px"></div></div>'};
 
 function route(){
   if(!products.length)return;
-  const h=location.hash.replace(/^#/,"")||"/", [path,anchor]=h.split("#"), s=path.split("/").filter(Boolean);
+  let h=location.hash.replace(/^#/,"");
+  try{h=decodeURIComponent(h)}catch(e){}
+  const legacy={why:"/about",departments:"/shop",shop:"/shop","find-us":"/",top:"/"};
+  if(h&&h[0]!=="/")h=legacy[h.toLowerCase()]||"/";
+  h=h||"/";
+  const [path,anchor]=h.split("#"), s=path.split("/").filter(Boolean);
   let html;
   document.title="TEND Lifestyle Retail Store | Good things for everyday living";
-  if(!s.length)html=home(); else if(s[0]==="shop")html=shop(); else if(s[0]==="d")html=dept(s[1]); else if(s[0]==="p")html=pdp(s[1]); else if(s[0]==="about")html=about(); else html=nf();
+  if(!s.length)html=home(); else if(s[0]==="shop")html=shop(); else if(s[0]==="d")html=dept(s[1]); else if(s[0]==="p")html=pdp(s[1]); else if(s[0]==="about")html=about(); else html=home();
   $("view").innerHTML=html;
   const t=anchor&&$(anchor); if(t)t.scrollIntoView(); else window.scrollTo(0,0);
 }
