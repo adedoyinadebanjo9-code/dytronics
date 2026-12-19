@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TEND Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F8F2;--stone:#E3DFD5;--ink:#2B2B29;--sage:#707663;--clay:#CC8E52;--cream:#F2E7D4;--d:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.55 Inter,system-ui,sans-serif;padding:16px;max-width:1100px;margin:auto}
+h1,h2{font-family:var(--d)}h1{font-size:1.6rem}h2{font-size:1.3rem;margin:0 0 12px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit}
+.tab,.btn{border:2px solid var(--ink);background:none;color:var(--ink);padding:9px 16px;border-radius:4px;font-weight:600;cursor:pointer}
+.tab[aria-selected=true],.btn.p{background:var(--ink);color:var(--paper)}
+.btn.c{background:var(--clay);border-color:var(--ink)}
+input,select,textarea{width:100%;padding:10px;border:2px solid var(--ink);border-radius:4px;background:#fff;margin:4px 0 10px}
+label{font-weight:600;font-size:.9rem;display:block}
+.box{background:#fff;border:1px solid var(--stone);border-radius:6px;padding:16px;margin-bottom:14px}
+.row{display:grid;gap:16px}@media(min-width:800px){.row{grid-template-columns:1fr 1fr}}
+.o{border-top:1px solid var(--stone);padding:12px 0}
+.msg{font-weight:600;margin-top:8px}.err{color:#8a2f1d}
+canvas{width:100%;height:auto;border:1px solid var(--stone);border-radius:4px;background:var(--stone)}
+.hide{display:none}.new{border-left:8px solid var(--clay)}
+</style>
+</head>
+<body>
+<header><h1>TEND Admin</h1><button class="btn hide" id="out">Sign out</button></header>
+
+<section id="login" class="box" style="max-width:380px">
+  <h2>Sign in</h2>
+  <form id="lf"><label>Email<input id="em" type="email" autocomplete="username" required></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+  <button class="btn p" type="submit">Sign in</button><p class="msg err" id="lm" role="status"></p></form>
+</section>
+
+<main id="app" class="hide">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="orders">Orders</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="products">Products</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="categories">Categories</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="ads">Ad studio</button>
+  </div>
+
+  <section id="orders"><h2>Orders</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="or">Refresh</button><button class="btn" id="oa">Turn on order alerts</button></div>
+    <div id="nb" class="box hide" role="alert" style="border-left:8px solid var(--clay);font-weight:600"></div>
+    <div id="ol"></div></section>
+
+  <section id="products" class="hide">
+    <h2 id="ph">Add a product</h2>
+    <form id="pf" class="box row">
+      <div><label>Name<input name="name" required></label>
+      <label>Department<select name="department" required></select></label></div>
+      <div><label>Price (₦)<input name="price" type="number" min="0" step="1" required></label>
+      <label>Stock (units on hand)<input name="stock" type="number" min="0" step="1" value="0" required></label>
+      <label>Photo (optional)<input name="photo" type="file" accept="image/*"></label><img id="pv" alt="" class="hide" style="width:96px;height:96px;object-fit:cover;border-radius:6px;margin-bottom:10px"><input name="image_url" type="hidden"></div>
+      <div style="grid-column:1/-1"><label>Short description<input name="description"></label><button class="btn p" id="ps" type="submit">Save product</button> <button class="btn hide" id="pc" type="button">Cancel edit</button><p class="msg" id="pm"></p></div>
+    </form>
+    <h2>Catalog</h2><div id="pl"></div>
+  </section>
+
+  <section id="categories" class="hide">
+    <h2>Add a category</h2>
+    <form id="cf" class="box"><label>Name<input name="label" required maxlength="60"></label><button class="btn p" type="submit">Add category</button><p class="msg" id="cm"></p></form>
+    <h2>Categories</h2><p style="margin-bottom:10px">The order here is the order on the shop. Hiding a category removes its filter from the shop but does not delete its products.</p>
+    <div id="cl"></div>
+  </section>
+
+  <section id="ads" class="hide">
+    <h2>Ad studio</h2>
+    <div class="row">
+      <div class="box">
+        <label>Template<select id="a_t"><option value="price">Fair prices (cream and terracotta)</option><option value="sorted">Sorted (stone and charcoal)</option><option value="one">One stop (charcoal)</option><option value="sage">Everyday pick (sage)</option></select></label>
+        <label>Size<select id="a_s"><option value="1080x1080">Post, 1080 x 1080</option><option value="1080x1350">Portrait, 1080 x 1350</option><option value="1080x1920">Story, 1080 x 1920</option></select></label>
+        <label>Product (optional)<select id="a_p"><option value="">None</option></select></label>
+        <label>Headline<textarea id="a_h" rows="2">Everything you need for the week. At fair prices.</textarea></label>
+        <label>Supporting line<input id="a_l" value="Personal care, kitchen staples, desk tools and many more."></label>
+        <label>Button text<input id="a_b" value="SHOP at your nearest TEND"></label>
+        <label>Photo (optional)<input id="a_i" type="file" accept="image/*"></label>
+        <button class="btn c" id="a_d">Download PNG</button>
+      </div>
+      <div><canvas id="cv" width="1080" height="1080" aria-label="Ad preview"></canvas></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL="https://jznntqbbdzbrgupqvmff.supabase.co", SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6bm50cWJiZHpicmd1cHF2bWZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NzIxMjksImV4cCI6MjExMzI0ODEyOX0.DUQVirD2J7BMMvZPpVatfvV5Cu-lA6-umnyxrq-KC6s";   // same values as index.html
+const $=id=>document.getElementById(id), naira=n=>"₦"+Number(n).toLocaleString("en-NG");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const C={paper:"#F8F8F2",stone:"#E3DFD5",ink:"#2B2B29",sage:"#707663",clay:"#CC8E52",cream:"#F2E7D4"};
+let db, products=[], photo=null;
+if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$("lm").textContent="Add your Supabase URL and anon key at the top of admin.html first."}
+else db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+$("lf").onsubmit=async e=>{e.preventDefault();if(!db)return;$("lm").textContent="";
+  const {error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});
+  if(error){$("lm").textContent="Sign in failed: "+error.message;return} start()};
+$("out").onclick=async()=>{await db.auth.signOut();location.reload()};
+async function start(){
+  const {data:a}=await db.from("admins").select("user_id").limit(1);
+  if(!a||!a.length){await db.auth.signOut();$("lm").textContent="This account is not an admin. Add it to the admins table (see schema.sql).";return}
+  $("login").classList.add("hide");$("app").classList.remove("hide");$("out").classList.remove("hide");
+  await loadCats();await loadProducts();await loadOrders();draw();listen();
+}
+if(db)db.auth.getSession().then(({data})=>{if(data.session)start()});
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["orders","products","categories","ads"].forEach(s=>$(s).classList.toggle("hide",s!==b.dataset.t));if(b.dataset.t==="ads")draw()});
+
+
+/* ---- order alerts: realtime, with a 60s fallback ---- */
+let unseen=0,chan=null,audio=null;
+const baseTitle=document.title;
+function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();
+  o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.25)}catch(e){}}
+function announce(n){unseen+=n;document.title="("+unseen+") New order - "+baseTitle;
+  $("nb").textContent=unseen+(unseen>1?" new orders":" new order")+" just came in.";$("nb").classList.remove("hide");beep();
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification("TEND: new order",{body:"Open the admin page to confirm it."})}catch(e){}}
+function clearAlert(){unseen=0;document.title=baseTitle;$("nb").classList.add("hide")}
+async function refreshOrders(){clearAlert();await loadOrders()}
+$("or").onclick=refreshOrders;
+$("oa").onclick=async()=>{beep();if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission();
+  $("oa").textContent="Order alerts are on"};
+function listen(){
+  if(chan)return;
+  chan=db.channel("orders-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"orders"},()=>{announce(1);loadOrders()}).subscribe();
+  let last=Date.now();setInterval(async()=>{if(document.hidden)return;
+    const {count}=await db.from("orders").select("id",{count:"exact",head:true}).gt("created_at",new Date(last).toISOString());
+    last=Date.now();if(count&&!unseen)announce(count)},60000);
+}
+const ST=[["new","New"],["confirmed","Confirmed"],["out_for_delivery","Out for delivery"],["delivered","Delivered"],["cancelled","Cancelled"]];
+async function loadOrders(){
+  const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){$("ol").innerHTML='<p class="err">Could not load orders: '+esc(error.message)+'</p>';return}
+  $("ol").innerHTML=data.length?data.map(o=>'<div class="o box'+(o.status==="new"?" new":"")+'"><b>'+esc(o.ref)+'</b> &middot; '+new Date(o.created_at).toLocaleString("en-NG")+'<br>'+esc(o.customer_name)+' &middot; <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a><br>'+esc(o.address)+(o.note?'<br><i>'+esc(o.note)+'</i>':"")+'<ul style="margin:8px 0 8px 20px">'+o.items.map(i=>'<li>'+i.qty+' x '+esc(i.name)+' ('+naira(i.price)+')</li>').join("")+'</ul><b>Total '+naira(o.total)+'</b><br><select data-o="'+o.id+'" aria-label="Order status">'+ST.map(s=>'<option value="'+s[0]+'"'+(o.status===s[0]?" selected":"")+'>'+s[1]+'</option>').join("")+'</select></div>').join(""):'<p>No orders yet.</p>';
+}
+$("ol").onchange=async e=>{const id=e.target.dataset.o;if(!id)return;
+  const {error}=await db.from("orders").update({status:e.target.value}).eq("id",id);if(error){alert("Update failed: "+error.message);loadOrders()}};
+
+async function loadProducts(){
+  const {data,error}=await db.from("products").select("*").order("name");if(error){$("pl").innerHTML='<p class="err">'+esc(error.message)+'</p>';return}
+  products=data;$("a_p").innerHTML='<option value="">None</option>'+data.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join("");
+  $("pl").innerHTML=data.map(p=>'<div class="o box" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><span style="display:flex;gap:12px;align-items:center">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:4px">':"")+'<span><b>'+esc(p.name)+'</b><br>'+esc(p.department)+' &middot; '+naira(p.price)+'<br>'+(p.stock>0?'<b>'+p.stock+' in stock</b>':'<b class="err">Out of stock</b>')+'</span></span><span><button class="btn" data-e="'+p.id+'">Edit</button> '+(p.stock>0?'<button class="btn" data-s="'+p.id+'">Sell out</button> ':"")+'<button class="btn" data-v="'+p.id+'">'+(p.active?"Hide":"Show")+'</button></span></div>').join("")||"<p>No products yet.</p>";
+}
+async function shrink(file){const im=await createImageBitmap(file),r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  return new Promise(res=>c.toBlob(res,"image/jpeg",.85))}
+let editing=null;
+function setEdit(p){editing=p?p.id:null;const f=$("pf");
+  if(p){f.name.value=p.name;f.department.value=p.department;f.price.value=p.price;f.stock.value=p.stock;f.image_url.value=p.image_url||"";f.photo.value="";$("pv").src=p.image_url||"";$("pv").classList.toggle("hide",!p.image_url);f.description.value=p.description||"";f.scrollIntoView({behavior:"smooth"})}
+  else{f.reset();$("pv").classList.add("hide")}
+  $("ps").textContent=p?"Update product":"Save product";$("pc").classList.toggle("hide",!p);$("ph").textContent=p?"Edit product":"Add a product"}
+$("pc").onclick=()=>setEdit(null);
+$("pl").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.e){setEdit(products.find(x=>x.id===b.dataset.e));return}
+  const p=products.find(x=>x.id===(b.dataset.s||b.dataset.v));
+  const patch=b.dataset.s?{stock:0}:{active:!p.active};
+  const {error}=await db.from("products").update(patch).eq("id",p.id);if(error)alert(error.message);loadProducts()};
+$("pf").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  f.price=parseInt(f.price,10);f.stock=parseInt(f.stock,10);const file=$("pf").photo.files[0];delete f.photo;f.image_url=f.image_url||null;
+  if(file){$("pm").className="msg";$("pm").textContent="Uploading photo...";
+    try{const blob=await shrink(file),path=crypto.randomUUID()+".jpg";
+      const up=await db.storage.from("product-images").upload(path,blob,{contentType:"image/jpeg"});
+      if(up.error)throw up.error;f.image_url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl}
+    catch(err){$("pm").className="msg err";$("pm").textContent="Photo upload failed: "+err.message;return}}
+  const q=editing?db.from("products").update(f).eq("id",editing):db.from("products").insert(f);
+  const {error}=await q;$("pm").className="msg"+(error?" err":"");
+  $("pm").textContent=error?"Not saved: "+error.message:"Saved.";if(!error){setEdit(null);loadProducts()}};
+
+
+/* ---- categories ---- */
+let cats=[];
+const slug=t=>t.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+async function loadCats(){
+  const {data,error}=await db.from("categories").select("*").order("sort");
+  if(error){$("cl").innerHTML='<p class="err">'+esc(error.message)+'</p>';return}
+  cats=data;
+  $("cl").innerHTML=data.map((c,i)=>'<div class="o box" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><b'+(c.active?"":' style="opacity:.55"')+'>'+esc(c.label)+(c.active?"":" (hidden)")+'</b><span><button class="btn" data-up="'+c.id+'" '+(i?"":"disabled")+' aria-label="Move up">Up</button> <button class="btn" data-dn="'+c.id+'" '+(i<data.length-1?"":"disabled")+' aria-label="Move down">Down</button> <button class="btn" data-rn="'+c.id+'">Rename</button> <button class="btn" data-tg="'+c.id+'">'+(c.active?"Hide":"Show")+'</button></span></div>').join("");
+  const cur=$("pf").department.value;
+  $("pf").department.innerHTML=data.filter(c=>c.active).map(c=>'<option>'+esc(c.label)+'</option>').join("");
+  if(cur)$("pf").department.value=cur;
+}
+$("cf").onsubmit=async e=>{e.preventDefault();const label=e.target.label.value.trim();
+  const {error}=await db.from("categories").insert({label,slug:slug(label),sort:(cats.length?Math.max(...cats.map(c=>c.sort)):0)+1});
+  $("cm").className="msg"+(error?" err":"");$("cm").textContent=error?"Not saved: "+error.message:"Added.";
+  if(!error){e.target.reset();await loadCats()}};
+$("cl").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;let err=null;
+  const idx=cats.findIndex(c=>c.id===(d.up||d.dn||d.rn||d.tg)),c=cats[idx];
+  if(d.up||d.dn){const o=cats[idx+(d.up?-1:1)];if(!o)return;
+    const a=await db.from("categories").update({sort:o.sort}).eq("id",c.id);const z=await db.from("categories").update({sort:c.sort}).eq("id",o.id);err=a.error||z.error}
+  else if(d.tg)err=(await db.from("categories").update({active:!c.active}).eq("id",c.id)).error;
+  else if(d.rn){const nl=(prompt("New name for this category",c.label)||"").trim();if(!nl||nl===c.label)return;
+    err=(await db.from("categories").update({label:nl,slug:slug(nl)}).eq("id",c.id)).error}
+  if(err)alert("Not saved: "+err.message);await loadCats();await loadProducts()};
+
+/* ---- Ad studio: brand colors only ---- */
+const T={
+  price:{bg:C.cream,head:C.clay,sub:C.ink,btnBg:C.ink,btnFg:C.paper,mark:C.ink},
+  sorted:{bg:C.stone,head:C.ink,sub:C.sage,btnBg:C.clay,btnFg:C.ink,mark:C.ink},
+  one:{bg:C.ink,head:C.paper,sub:C.stone,btnBg:C.clay,btnFg:C.ink,mark:C.paper},
+  sage:{bg:C.sage,head:C.paper,sub:C.cream,btnBg:C.ink,btnFg:C.paper,mark:C.paper}
+};
+function wrap(ctx,text,x,y,maxW,lh){const out=[];for(const para of text.split("\n")){let line="";
+  for(const w of para.split(" ")){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line)}
+  out.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));return y+out.length*lh}
+async function draw(){
+  await Promise.all([document.fonts.load('700 100px "IBM Plex Sans"'),document.fonts.load('600 40px "Inter"')]).catch(()=>{});
+  const [W,H]=$("a_s").value.split("x").map(Number),cv=$("cv"),ctx=cv.getContext("2d"),t=T[$("a_t").value];
+  cv.width=W;cv.height=H;ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);ctx.textBaseline="alphabetic";
+  const m=80,tall=H>W;
+  ctx.fillStyle=t.mark;ctx.font='700 64px "IBM Plex Sans"';ctx.fillText("TEND",m,m+50);
+  ctx.font='600 20px "Inter"';ctx.globalAlpha=.8;ctx.fillText("LIFESTYLE RETAIL STORE",m,m+84);ctx.globalAlpha=1;
+  let y=m+(tall?240:190);
+  ctx.fillStyle=t.head;ctx.font='700 '+(tall?96:88)+'px "IBM Plex Sans"';y=wrap(ctx,$("a_h").value,m,y,W-m*2,(tall?108:100));
+  ctx.fillStyle=t.sub;ctx.font='400 34px "Inter"';y=wrap(ctx,$("a_l").value,m,y+24,W-m*2,48);
+  const p=products.find(x=>x.id===$("a_p").value),btnH=84,btnY=H-m-btnH;
+  const imgTop=y+36,imgBot=btnY-(p?150:36);
+  if(photo&&imgBot-imgTop>160){const bw=W-m*2,bh=imgBot-imgTop,r=Math.max(bw/photo.width,bh/photo.height),sw=bw/r,sh=bh/r;
+    ctx.save();ctx.beginPath();ctx.roundRect(m,imgTop,bw,bh,16);ctx.clip();
+    ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,m,imgTop,bw,bh);ctx.restore()}
+  if(p){const ty=btnY-126;ctx.fillStyle=C.paper;ctx.strokeStyle=C.ink;ctx.lineWidth=0;ctx.fillRect(m,ty,W-m*2,100);
+    ctx.fillStyle=C.clay;ctx.fillRect(m,ty,12,100);ctx.fillStyle=C.ink;ctx.font='600 32px "IBM Plex Sans"';
+    let nm=p.name;while(ctx.measureText(nm).width>W-m*2-300&&nm.length>4)nm=nm.slice(0,-2);if(nm!==p.name)nm+="...";
+    ctx.fillText(nm,m+36,ty+60);ctx.font='700 44px "IBM Plex Sans"';ctx.textAlign="right";ctx.fillText(naira(p.price),W-m-24,ty+64);ctx.textAlign="left"}
+  ctx.fillStyle=t.btnBg;ctx.beginPath();ctx.roundRect(m,btnY,W-m*2,btnH,8);ctx.fill();
+  ctx.fillStyle=t.btnFg;ctx.font='600 32px "Inter"';ctx.textAlign="center";ctx.fillText($("a_b").value,W/2,btnY+54);ctx.textAlign="left";
+}
+["a_t","a_s","a_p","a_h","a_l","a_b"].forEach(i=>$(i).addEventListener("input",draw));
+$("a_p").addEventListener("change",()=>{const p=products.find(x=>x.id===$("a_p").value);if(p&&!$("a_h").dataset.t){$("a_h").value=p.name+" is in store now.";}draw()});
+$("a_h").addEventListener("input",()=>$("a_h").dataset.t=1);
+$("a_i").onchange=e=>{const f=e.target.files[0];if(!f){photo=null;draw();return}const im=new Image();im.onload=()=>{photo=im;draw()};im.src=URL.createObjectURL(f)};
+$("a_d").onclick=()=>$("cv").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tend-ad-"+$("a_t").value+"-"+$("a_s").value+".png";a.click()});
+</script>
+</body>
+</html>
