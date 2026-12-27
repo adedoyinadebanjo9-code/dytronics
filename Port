@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  TO FILL IN BEFORE PUBLISHING:
+  1. Merge the two CVs into one file named Adedoyin-Adebanjo-CV.pdf and drop it beside this page.
+  2. In "Gas Plant Operations Manager", replace [N] with the real headcount or daily volume (e.g. "a 4-man crew", "12 tonnes/day").
+  3. In the tanker project, replace [X] with the real deadline ("in 5 days").
+  4. Publish this at the domain root (index.html), not at /portfolio.html.
+-->
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adedoyin Adebanjo — Electronics Hardware &amp; Digital Fabrication, Lagos</title>
+<meta name="description" content="Electronics hardware and digital fabrication engineer in training, Lagos. PCB design in KiCad, component-level repair, CO₂ laser and 3D-printed production at volume. ECE at LASU.">
+<link rel="canonical" href="https://www.dytronics.name.ng/">
+<meta name="theme-color" content="#f6f4ef">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Adedoyin Adebanjo — Electronics Hardware &amp; Digital Fabrication">
+<meta property="og:description" content="PCB design, component-level repair, and production fabrication at 30 jobs a week. Lagos, Nigeria.">
+<meta property="og:url" content="https://www.dytronics.name.ng/">
+<meta property="og:image" content="https://www.dytronics.name.ng/images/finished-tanker-shaped-product-with-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M6 22V10h6a4 4 0 010 8H9M20 10v12M20 16h6' stroke='%23f5a524' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  box-sizing:border-box;
+  color-scheme:light;
+  --bg:#f6f4ef;--surface:#ffffff;--text:#1b1b1b;--muted:#5c5c58;--line:#d9d5cb;--accent:#8f5500;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:9;background:var(--surface);border:1px solid var(--accent);border-radius:6px;padding:8px 12px;font-family:var(--mono);font-size:13px}
+.head{text-align:center;padding:48px 0 28px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.sub{font-family:var(--mono);color:var(--accent);font-size:clamp(14px,4vw,17px);margin:0 0 16px}
+.photo{width:150px;height:auto;aspect-ratio:440/616;object-fit:cover;border-radius:12px;border:2px solid var(--accent);display:block;margin:0 auto 18px;background:var(--surface)}
+.avail{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 18px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:8px;color:var(--text);transition:.15s}
+.ico:hover{color:var(--accent);border-color:var(--accent)}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico svg.fill{fill:currentColor;stroke:none}
+.jump{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 8px;font-family:var(--mono);font-size:13px}
+.jump a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.jump a:hover{color:var(--accent);border-color:var(--accent)}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--mono);font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 18px;font-weight:600}
+.subhead{margin:22px 0 12px;font-size:16px}
+.contact-list{list-style:none;padding:0;margin:0;font-family:var(--mono);font-size:14px}
+.contact-list li{margin:8px 0}
+.contact-list a{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.contact-list a:hover{color:var(--accent)}
+.contact-list svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.contact-list svg.fill{fill:var(--accent);stroke:none}
+.item{margin-bottom:22px}.item:last-child{margin-bottom:0}
+.item h3{margin:0;font-size:17px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:2px 0 6px}
+.item ul{margin:0;padding-left:18px}
+li{margin:3px 0}
+.lead{font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--accent);color:var(--accent);border-radius:8px;text-decoration:none;font-family:var(--mono);font-size:13px;background:transparent}
+.btn:hover{background:var(--accent);color:var(--bg)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn svg.fill{fill:currentColor;stroke:none}
+.btn.primary{background:var(--accent);color:var(--bg);font-weight:600}
+.btn.primary:hover{filter:brightness(1.1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:15px;font-family:var(--mono)}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card .row{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.card .ico{width:36px;height:36px}.card .ico svg{width:17px;height:17px}
+.card .thumb{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.spec{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;margin:4px 0 14px}
+.spec th,.spec td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{color:var(--accent);font-weight:600;width:34%}
+.decisions{list-style:none;padding:0;margin:0 0 14px}
+.decisions li{padding:10px 0 10px 14px;border-left:2px solid var(--line);margin:0 0 4px}
+.decisions b{display:block;font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600;margin-bottom:2px}
+.decisions span{font-size:15px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:12px 14px;font-size:15px;margin:0}
+.gallery{columns:2 280px;column-gap:14px}
+.gallery figure{margin:0 0 14px;break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{font-size:13px;color:var(--muted);padding:8px 12px 10px}
+.skill{margin:0 0 14px}
+.skill .k{font-family:var(--mono);color:var(--accent);font-size:14px;display:block}
+.skill .v{color:var(--text)}
+.also{font-size:14px;color:var(--muted);margin:14px 0 0}
+.also a{color:var(--accent)}
+footer{max-width:760px;margin:0 auto;padding:24px 20px 40px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--line:#bbb;--accent:#000}
+  .photo,.dl,.cta,.ico,.jump,.gallery,.chips,.card .row,.skip,.note{display:none}
+  @page{size:A4;margin:14mm}
+  body{font-size:10pt;line-height:1.35}
+  main{max-width:none;padding:0}
+  h1{font-size:24pt}
+  .head{padding:0 0 10px;text-align:left}
+  section{padding:8px 0}
+  h2{margin-bottom:8px}
+  .contact-list{columns:2}.contact-list li{margin:3px 0}
+  .card{border:0;padding:0;background:none;break-inside:avoid}
+  .cards{gap:8px 18px}
+  .item{break-inside:avoid}
+  .spec{font-size:9pt}
+  footer{display:none}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#summary">Skip to content</a>
+<main>
+  <header class="head">
+    <img class="photo" src="images/PHOTO.jpg" width="200" height="260" alt="Portrait of Adedoyin Adebanjo">
+    <h1>Adedoyin Adebanjo</h1>
+    <p class="sub">Electronics Hardware &amp; Digital Fabrication</p>
+    <p class="avail">Lagos, Nigeria · Prototype to production · Open to hardware and technical roles</p>
+    <p><a class="btn primary" href="Adedoyin-Adebanjo-CV.pdf" download="Adedoyin-Adebanjo-CV.pdf"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>Download CV</a></p>
+    <p class="jump"><a href="#selected">Selected work</a> <a href="#design">Design</a> <a href="#experience">Experience</a> <a href="#contact">Contact</a></p>
+  </header>
+
+  <section id="summary">
+    <h2>Profile</h2>
+    <p class="lead">Electronics engineer in training who already ships. I design circuits in KiCad, repair to component level, and run a production floor — CO₂ lasers and FDM/MSLA printers at up to 30 jobs a week, where a nesting method I built cut material wastage by 40%.</p>
+    <p>Four years of warranty-backed TV and amplifier repair gave me the fault-finding before the theory. ND in Electrical &amp; Electronics Engineering (YABATECH); now completing a B.Eng. in Electronics and Computer Engineering at LASU. I am building toward embedded hardware: schematic to board to 100 finished units.</p>
+  </section>
+
+  <section id="selected">
+    <h2>Selected Work</h2>
+    <div class="cards">
+      <div class="card">
+        <img class="thumb" src="images/finished-tanker-shaped-product-with-a.jpg" width="1000" height="750" alt="Finished tanker-shaped product with a 3D-printed tank section and a wireless charging pad on a yellow mount" loading="lazy" decoding="async">
+        <h3>100-Unit Production Run</h3>
+        <p>A petrol-tanker-shaped product, delivered in [X]: printed tank sections in PLA and resin, painted and assembled, with working headlights and a wireless charging pad wired into each unit.</p>
+        <div class="chips"><span class="chip">Production</span><span class="chip">3D printing</span><span class="chip">Electronics</span></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="images/acrylic-test-card-with-a-grid.webp" width="1000" height="1000" alt="Acrylic test card with a grid of squares cut at varying power and speed" loading="lazy" decoding="async">
+        <h3>Laser Process Reference &amp; Nesting Method</h3>
+        <p>Built the workshop's first speed, power and pass reference, ending trial runs on every job, plus a nesting approach that cut material wastage by 40%.</p>
+        <div class="chips"><span class="chip">Process</span><span class="chip">CO₂ laser</span></div>
+      </div>
+      <div class="card">
+        <h3>Amplifier Stage Rebuild</h3>
+        <p>A failed PA amplifier restored by building a discrete replacement output board around a 2SC5200, rather than replacing the module. Traced to the failed stage with a scope and bench supply.</p>
+        <div class="chips"><span class="chip">Analog</span><span class="chip">PCB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="design">
+    <h2>Design Work</h2>
+    <h3 class="subhead">Battery charger and motor controller</h3>
+    <p class="meta">KiCad · schematic and 2-layer layout · first revision</p>
+    <p>A charge rail and a switched motor drive from one DC input, for a bench rig. Built to learn the layout constraints properly: regulator thermal path, bulk decoupling, inductive kick.</p>
+
+    <table class="spec">
+      <caption class="skip">Specification</caption>
+      <tbody>
+        <tr><th>Input</th><td>15 V DC, barrel jack</td></tr>
+        <tr><th>Rails</th><td>15 V and 12 V, linear (L7815 → L7812)</td></tr>
+        <tr><th>Load</th><td>12 V battery + brushed DC motor</td></tr>
+        <tr><th>Switching</th><td>IRLZ44N logic-level MOSFET, low side</td></tr>
+        <tr><th>Protection</th><td>1N4007 reverse-polarity and inductive kick, 1000 µF bulk</td></tr>
+        <tr><th>Connectors</th><td>Multi-way screw terminal, TO-220 packages</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="subhead">Decisions and their cost</h3>
+    <ul class="decisions">
+      <li><b>Linear over switching</b><span>Low part count and no switching noise, which matters next to an analog load. The cost is dissipation: the 7812 sheds the whole 3 V drop plus input headroom, so it needs a heatsink and derates hard at current.</span></li>
+      <li><b>Low-side MOSFET switching</b><span>Simplest gate drive from a logic pin and keeps the gate referenced to ground. Cost is that the motor sits on the high side of the switch, so the load is not ground-referenced.</span></li>
+      <li><b>Cascaded regulators</b><span>Gave a 15 V rail and a 12 V rail from one input without a second supply. Cost is that both regulators dissipate in series.</span></li>
+    </ul>
+
+    <h3 class="subhead">What I would change in revision two</h3>
+    <ul>
+      <li>Buck front-end, or a proper CC/CV charger IC, to kill the linear dissipation</li>
+      <li>UF4007 or a Schottky across the motor instead of a slow 1N4007, and a gate resistor with a 10k pulldown</li>
+      <li>Thermal calculation before layout, not after</li>
+      <li>Ground plane on the return, and the motor loop kept off the charger loop</li>
+    </ul>
+
+    <p class="note"><b>In progress:</b> an ESP32 closed-loop rig — thermistor input, PWM fan output, serial logging — to put firmware and measured data next to the hardware write-ups above. Draft repository follows.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="item">
+      <h3>Digital Fabrication Technician</h3>
+      <p class="meta"><a href="https://createyourmeta-iv.com" target="_blank" rel="noopener">META IV</a>, Lagos · Jan 2026 – present</p>
+      <ul>
+        <li>Operate 150 W and 200 W CO₂ laser cutters and FDM/MSLA printers, running up to 30 production jobs a week.</li>
+        <li>Prepare production files, set machine parameters, establish focus and verify positioning before every cut.</li>
+        <li>Developed the shop's CO₂ parameter reference and a nesting method that cut material wastage by 40%.</li>
+        <li>Assemble finished units that combine printed parts with electronics — headlights, wireless charging modules.</li>
+        <li>Repaired the USB port panel on a laser's electrical cabinet and the surface-finishing department's extractor fan.</li>
+        <li>Track jobs through the internal ERP, run shift handovers, and carry out preventive maintenance.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Gas Plant Operations Manager</h3>
+      <p class="meta">Integrity Oil &amp; Gas, Lagos · Jul 2023 – Mar 2024</p>
+      <p class="muted" style="margin:0 0 6px;font-size:14px">Ran day-to-day operations of a gas plant with a [N] crew.</p>
+      <ul>
+        <li>Owned procurement, inventory control and delivery logistics.</li>
+        <li>Handled sales and agent settlement, and kept the reports tracking stock, deliveries and sales.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Electronics Repair Technician</h3>
+      <p class="meta">Fadiga Electronics, Lagos · May 2019 – Jun 2023</p>
+      <ul>
+        <li>Repaired LCD/LED TVs from 19 to 55 inch and audio equipment, including PA amplifiers for mosques and churches, DJ units and home theatre.</li>
+        <li>Diagnosed to component level and traced PCB faults with an oscilloscope, multimeter, bench supply and soldering station.</li>
+        <li>Completed up to 10 repairs on a busy day at a 90% success rate, all backed by warranty.</li>
+        <li>Built a job-tracking sheet to log every repair and its status.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fabrication">
+    <h2>Fabrication</h2>
+    <div class="gallery">
+      <figure><img src="images/stack-of-finished-tanker-shaped-3d.webp" width="1000" height="750" alt="Stack of finished tanker-shaped units painted white, black and blue" loading="lazy" decoding="async"><figcaption>The 100-unit run stacked for delivery.</figcaption></figure>
+      <figure><img src="images/laser-head-cutting-densely-nested-parts.webp" width="1000" height="1091" alt="Laser head cutting densely nested parts from 3 mm acrylic" loading="lazy" decoding="async"><figcaption>Nested parts in 3 mm acrylic, protective film still on.</figcaption></figure>
+      <figure><img src="images/clear-acrylic-panels-cut-on-a.webp" width="1000" height="1139" alt="Clear acrylic panels cut on a large-format laser bed" loading="lazy" decoding="async"><figcaption>Clear acrylic panels on the large-format CO₂ bed.</figcaption></figure>
+      <figure><img src="images/at-work-laser-workstation.jpg" width="1000" height="750" alt="Setting up a cutting job at the laser workstation" loading="lazy" decoding="async"><figcaption>Job setup before a cut at META IV.</figcaption></figure>
+      <figure><img src="images/at-work-slicer.jpg" width="1000" height="750" alt="Slicer open on a laptop with a green cup model on a Prusa bed" loading="lazy" decoding="async"><figcaption>Slicing a test print: 0.10 mm layers, ABS, 15% infill.</figcaption></figure>
+      <figure><img src="images/white-3d-printed-hands-cradling-a.jpg" width="900" height="1200" alt="White 3D-printed hands on a yellow base cradling a translucent resin tree" loading="lazy" decoding="async"><figcaption>FDM hands and base, MSLA resin tree.</figcaption></figure>
+      <figure><img src="images/tall-translucent-yellow-green-figure-with.jpg" width="900" height="1200" alt="Tall translucent resin figure with raised arms holding an openwork emblem" loading="lazy" decoding="async"><figcaption>MSLA resin print, tall figure.</figcaption></figure>
+      <figure><img src="images/two-boxes-of-3d-printed-obito.jpg" width="900" height="1599" alt="Two boxes of Obito masks printed in purple and lime green" loading="lazy" decoding="async"><figcaption>Bulk mask order, FDM.</figcaption></figure>
+      <figure><img src="images/stack-of-four-cell-square-frames.jpg" width="900" height="1200" alt="Stack of four-cell square frames printed in black and grey" loading="lazy" decoding="async"><figcaption>Four-cell frames with slotted edges and screw holes, for engineering use.</figcaption></figure>
+      <figure><img src="images/black-carton-flat-patterns-with-cut.webp" width="1000" height="750" alt="Carton flat patterns with cut and fold lines" loading="lazy" decoding="async"><figcaption>Flat-pattern DXFs generated from width, height, tab size and tolerance, then cut.</figcaption></figure>
+      <figure><img src="images/stacks-of-die-cut-navy-carton.jpg" width="1000" height="750" alt="Stacks of die-cut navy carton blanks with perforated fold lines" loading="lazy" decoding="async"><figcaption>Die-cut carton blanks for product packaging.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="bench">
+    <h2>Bench &amp; Repair</h2>
+    <div class="gallery">
+      <figure><img src="images/bench-with-a-red-uni-t.jpg" width="900" height="952" alt="Bench with a UNI-T UT136B+ multimeter and a bench supply reading 4.299 V" loading="lazy" decoding="async"><figcaption>Bench supply and meter, under load.</figcaption></figure>
+      <figure><img src="images/inside-the-electrical-cabinet-of-a.jpg" width="900" height="675" alt="Inside a laser's electrical cabinet: controller, stepper drivers and switching supplies" loading="lazy" decoding="async"><figcaption>Laser electrical cabinet, where I repaired the USB port panel.</figcaption></figure>
+      <figure><img src="images/extractor-fan-with-a-red-housing.jpg" width="900" height="1200" alt="Extractor fan with a red housing and guard grille" loading="lazy" decoding="async"><figcaption>Extractor fan repaired for surface finishing.</figcaption></figure>
+      <figure><img src="images/kicad-schematic-with-a-dc-jack.jpg" width="900" height="505" alt="KiCad schematic: DC jack, two regulators, diodes, capacitors, battery, MOSFET and motor" loading="lazy" decoding="async"><figcaption>Schematic for the charger and motor controller.</figcaption></figure>
+      <figure><img src="images/kicad-3d-view-of-a-pcb.jpg" width="900" height="715" alt="KiCad 3D view of a PCB with a screw terminal, TO-220 part, capacitor and jack" loading="lazy" decoding="async"><figcaption>Layout, regulator and terminal side.</figcaption></figure>
+      <figure><img src="images/kicad-3d-view-of-a-pcb-2.jpg" width="900" height="505" alt="KiCad 3D view of a PCB with two electrolytic capacitors and surface-mount parts" loading="lazy" decoding="async"><figcaption>Layout, decoupling and SMD side.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="skill"><span class="k">Hardware design:</span><span class="v">Schematic capture and 2-layer PCB layout in KiCad, BOM selection, bench bring-up and fault tracing, oscilloscope and bench supply</span></p>
+    <p class="skill"><span class="k">Electronics:</span><span class="v">Component-level diagnostics, PCB fault tracing, schematic analysis, product electronics assembly</span></p>
+    <p class="skill"><span class="k">Fabrication:</span><span class="v">CO₂ laser cutting and engraving (150 W/200 W), FDM and MSLA printing, DXF/SVG/STL preparation, nesting, slicing</span></p>
+    <p class="skill"><span class="k">Tools:</span><span class="v">KiCad, FreeCAD, LightBurn, Ruida, Inkscape, Bambu Studio, Git</span></p>
+    <p class="skill"><span class="k">Learning:</span><span class="v">C for microcontrollers, ESP32, closed-loop control</span></p>
+    <p class="also">Web, where it supports the hardware: HTML, JavaScript, Supabase, Paystack. <a href="https://www.dytronics.name.ng" target="_blank" rel="noopener">DYTRONICS storefront</a> · <a href="https://adedoyinadebanjo9-code.github.io/Fabquote/" target="_blank" rel="noopener">FabQuote</a> · <a href="https://wunmialagbo.github.io/wunmi-alagbo/" target="_blank" rel="noopener">Wunmi Alagbo</a> · <a href="https://adedoyinadebanjo9-code.github.io/clip/autotest.html" target="_blank" rel="noopener">Clipwise</a></p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item"><h3>B.Eng. Electronics and Computer Engineering</h3><p class="meta">Lagos State University · in progress</p></div>
+    <div class="item"><h3>National Diploma, Electrical &amp; Electronics Engineering</h3><p class="meta">YABATECH · graduated January 2026</p></div>
+    <p class="also">Short courses, 2026: 3D Printing Technology (HP LIFE) · Laser Cutting: Design for Fabrication and Mill &amp; Lathe Operation (LinkedIn Learning) · AI Fluency (Anthropic)</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <ul class="contact-list">
+      <li><a href="mailto:adedoyinadebanjo9@gmail.com"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>adedoyinadebanjo9@gmail.com</a></li>
+      <li><a href="tel:+2347054378193"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>+234 705 437 8193</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ikeja%2C%20Lagos%2C%20Nigeria" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Ikeja, Lagos, Nigeria</a></li>
+      <li><a href="https://linkedin.com/in/doyin-adebanjo-b15761421" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="fill" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4 0 4.77 2.6 4.77 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7-1.7 0-1.9 1.3-1.9 2.6V21h-4z"/></svg>linkedin.com/in/doyin-adebanjo-b15761421</a></li>
+      <li><a href="https://github.com/adedoyinadebanjo9-code" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="fill" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>github.com/adedoyinadebanjo9-code</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="tel:+2347054378193"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call</a>
+      <a class="btn" href="mailto:adedoyinadebanjo9@gmail.com"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+      <a class="btn" href="https://wa.me/2347054378193" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="fill" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.
